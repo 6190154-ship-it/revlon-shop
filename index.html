@@ -628,6 +628,18 @@ button:hover {
     font-weight: 500;
 }
 
+/* PHONE FIELD ALIGNMENT */
+
+#orderForm input[type="tel"] {
+    direction: ltr;
+    text-align: right;
+}
+
+#orderForm input[type="tel"]::placeholder {
+    direction: rtl;
+    text-align: right;
+}
+
 #orderForm input[type=email] {
     grid-column: 1 / -1;
 }
@@ -645,7 +657,12 @@ button:hover {
     box-shadow: 0 0 0 3px #a83d5e19;
 }
 
+/* LUXURY ORDER BUTTON */
+
 #orderForm button {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
     grid-column: 1 / -1;
     justify-self: center;
     width: min(100%,540px);
@@ -662,6 +679,38 @@ button:hover {
         var(--wine)
     );
     box-shadow: 0 9px 22px #79364b30;
+}
+
+/* GOLD SHINE ANIMATION */
+
+#orderForm button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -80%;
+    width: 45%;
+    background: linear-gradient(
+        105deg,
+        transparent 0%,
+        rgba(215,170,104,.08) 25%,
+        rgba(255,232,185,.35) 50%,
+        rgba(215,170,104,.08) 75%,
+        transparent 100%
+    );
+    transform: skewX(-25deg);
+    animation: goldShine 5.5s ease-in-out infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes goldShine {
+    0%,65% {
+        left: -80%;
+    }
+    90%,100% {
+        left: 145%;
+    }
 }
 
 #orderForm button:hover {
@@ -1012,6 +1061,11 @@ footer {
 
     .card {
         transition: none;
+    }
+
+    #orderForm button::before {
+        animation: none;
+        display: none;
     }
 
     .footer-track {
