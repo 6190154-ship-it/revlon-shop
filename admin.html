@@ -1,0 +1,720 @@
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLUSH BEAUTY | ניהול האתר</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ font-family:Assistant,Arial,sans-serif;
+ background:linear-gradient(135deg,#fff8f3,#f4d7dc);
+ color:#663c45;
+ min-height:100vh;
+}
+
+header{
+ background:linear-gradient(135deg,#861c3d,#a94060);
+ color:white;
+ text-align:center;
+ padding:25px;
+ border-bottom:3px solid #d7aa68;
+}
+
+.logo{
+ font-family:"Cormorant Garamond",serif;
+ font-size:44px;
+ letter-spacing:5px;
+}
+
+header p{margin:5px;font-size:20px}
+
+main{
+ max-width:1150px;
+ margin:35px auto;
+ padding:20px;
+}
+
+.panel{
+ background:#fffaf7;
+ border:1px solid #d7aa68;
+ border-radius:22px;
+ padding:28px;
+ margin-bottom:25px;
+ box-shadow:0 8px 30px #861c3d12;
+}
+
+#loginPanel{
+ max-width:450px;
+ margin:40px auto;
+}
+
+h2,h3{color:#861c3d}
+
+label{
+ display:block;
+ font-size:17px;
+ font-weight:700;
+ margin:12px 0 5px;
+}
+
+input,textarea,select{
+ width:100%;
+ padding:12px;
+ border:1px solid #dfb9be;
+ border-radius:10px;
+ background:white;
+ font:inherit;
+ font-size:17px;
+ color:#663c45;
+}
+
+input[type=checkbox]{width:auto}
+
+textarea{
+ min-height:85px;
+ resize:vertical;
+}
+
+button{
+ background:linear-gradient(135deg,#a94060,#861c3d);
+ color:white;
+ border:0;
+ border-radius:25px;
+ padding:12px 24px;
+ font:inherit;
+ font-size:17px;
+ font-weight:700;
+ cursor:pointer;
+ margin:5px;
+}
+
+button:hover{filter:brightness(1.08)}
+button:disabled{opacity:.5;cursor:wait}
+
+.secondary{
+ background:#fff8f3;
+ color:#861c3d;
+ border:1px solid #861c3d;
+}
+
+.danger{background:#a52d40}
+
+.full{width:100%;margin:18px 0 0}
+
+.toolbar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:10px;
+}
+
+.fields{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px 20px;
+}
+
+.products{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+ gap:18px;
+}
+
+.product{
+ background:white;
+ border:1px solid #ead3a8;
+ border-radius:18px;
+ padding:18px;
+}
+
+.product img{
+ width:100%;
+ height:140px;
+ object-fit:contain;
+}
+
+.status{
+ padding:12px;
+ margin:10px 0;
+ background:#fce8e5;
+ border-radius:10px;
+ white-space:pre-wrap;
+}
+
+[hidden]{display:none!important}
+
+@media(max-width:650px){
+ .fields{grid-template-columns:1fr}
+ .logo{font-size:30px}
+ main{padding:12px}
+ .panel{padding:18px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">BLUSH BEAUTY</div>
+ <p>מערכת ניהול האתר</p>
+</header>
+
+<main>
+
+<section id="loginPanel" class="panel">
+ <h2>כניסת מנהל</h2>
+
+ <form id="loginForm">
+  <label>כתובת מייל</label>
+  <input id="loginEmail" type="email" required
+   autocomplete="username">
+
+  <label>סיסמה</label>
+  <input id="loginPassword" type="password" required
+   autocomplete="current-password">
+
+  <button class="full" type="submit">כניסה למערכת</button>
+ </form>
+
+ <p id="loginStatus" role="status"></p>
+</section>
+
+<div id="dashboard" hidden>
+
+ <section class="panel toolbar">
+  <div>
+   <h2>ניהול BLUSH BEAUTY</h2>
+   <span id="accountEmail"></span>
+  </div>
+
+  <div>
+   <button id="logout" class="secondary">יציאה</button>
+   <a href="index.html" target="_blank" rel="noopener">
+    מעבר לאתר
+   </a>
+  </div>
+ </section>
+
+ <div id="status" class="status" role="status">
+  מערכת הניהול מוכנה
+ </div>
+
+ <section class="panel">
+
+  <h2>עריכת מלל ועיצוב האתר</h2>
+
+  <form id="settingsForm">
+
+   <div class="fields">
+
+    <div>
+     <label>שם החנות</label>
+     <input name="storeName">
+    </div>
+
+    <div>
+     <label>סלוגן ראשי</label>
+     <input name="headline">
+    </div>
+
+    <div>
+     <label>כותרת משנית</label>
+     <input name="subtitle">
+    </div>
+
+    <div>
+     <label>כותרת אזור המוצרים</label>
+     <input name="productsTitle">
+    </div>
+
+    <div>
+     <label>כותרת עיגול המבצע</label>
+     <input name="badgeTitle">
+    </div>
+
+    <div>
+     <label>מחיר בעיגול המבצע</label>
+     <input name="badgePrice">
+    </div>
+
+    <div>
+     <label>מלל תחתון בעיגול</label>
+     <input name="badgeSubtitle">
+    </div>
+
+    <div>
+     <label>טלפון להזמנות</label>
+     <input name="phone" type="tel">
+    </div>
+
+    <div>
+     <label>מייל לקבלת הזמנות</label>
+     <input name="email" type="email">
+    </div>
+
+    <div>
+     <label>פרטי איסוף</label>
+     <input name="pickup">
+    </div>
+
+    <div>
+     <label>תמונת רקע עליונה</label>
+     <input name="backgroundImage">
+    </div>
+
+    <div>
+     <label>תמונת הבקבוק הגדול</label>
+     <input name="heroImage">
+    </div>
+
+    <div>
+     <label>תמונת איך מזמינים</label>
+     <input name="guideImage">
+    </div>
+
+    <div>
+     <label>כיתוב כפתור ההזמנה</label>
+     <input name="orderButton">
+    </div>
+
+   </div>
+
+   <label>הערה בתחתית טופס ההזמנה</label>
+   <textarea name="orderNote"></textarea>
+
+   <label>משפט סיום במייל ההזמנה</label>
+   <textarea name="emailEnding"></textarea>
+
+   <button type="submit">שמירת הגדרות האתר</button>
+
+  </form>
+ </section>
+
+ <section class="panel">
+
+  <h2>הוספת מוצר חדש</h2>
+
+  <form id="addForm">
+
+   <div class="fields">
+
+    <div>
+     <label>שם המוצר</label>
+     <input name="name" value="מייקאפ REVLON" required>
+    </div>
+
+    <div>
+     <label>מספר גוון</label>
+     <input name="shade">
+    </div>
+
+    <div>
+     <label>מחיר רגיל</label>
+     <input name="oldPrice" type="number"
+      min="0" step="0.01" value="45" required>
+    </div>
+
+    <div>
+     <label>מחיר מכירה</label>
+     <input name="price" type="number"
+      min="0" step="0.01" value="39" required>
+    </div>
+
+    <div>
+     <label>שם קובץ תמונה או קישור</label>
+     <input name="image" placeholder="220.jpg" required>
+    </div>
+
+    <div>
+     <label>סדר תצוגה</label>
+     <input name="sort" type="number" value="10" required>
+    </div>
+
+   </div>
+
+   <label>תיאור המוצר</label>
+   <textarea name="description"></textarea>
+
+   <label>
+    <input name="active" type="checkbox" checked>
+    הצגת המוצר באתר
+   </label>
+
+   <button type="submit">הוספת מוצר</button>
+
+  </form>
+ </section>
+
+ <section class="panel">
+
+  <div class="toolbar">
+   <h2>ניהול המוצרים הקיימים</h2>
+   <button id="seedProducts" class="secondary">
+    ייבוא 7 הגוונים המקוריים
+   </button>
+  </div>
+
+  <div id="products" class="products"></div>
+
+ </section>
+
+</div>
+</main>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+ getAuth,
+ signInWithEmailAndPassword,
+ signOut,
+ onAuthStateChanged
+}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+ getFirestore,
+ collection,
+ doc,
+ getDoc,
+ getDocs,
+ setDoc,
+ addDoc,
+ deleteDoc,
+ writeBatch
+}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyCf2OPjdixM62ubY5TZwmHb6IDLWHD7tZQ",
+ authDomain: "blush-beauty-f841a.firebaseapp.com",
+ projectId: "blush-beauty-f841a",
+ storageBucket: "blush-beauty-f841a.firebasestorage.app",
+ messagingSenderId: "102202002855",
+ appId: "1:102202002855:web:a817892c609e97a496fa82"
+};
+
+const ADMIN_UID = "d7cwrEaPeLR6OfWROyrbYDvLAqU2";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+
+const defaults = {
+ storeName:"BLUSH BEAUTY",
+ headline:"מראה מושלם במחיר מפתיע!",
+ subtitle:"REVLON COLORSTAY",
+ productsTitle:"בחרי את הגוון שלך",
+ badgeTitle:"מחיר מיוחד",
+ badgePrice:"39 ₪",
+ badgeSubtitle:"לזמן מוגבל!",
+ phone:"053-3190439",
+ email:"rw46011@gmail.com",
+ pickup:"איסוף ממרכז בני ברק בתיאום מראש",
+ backgroundImage:"makeup-top-new.png",
+ heroImage:"hero-bottle-wrap.png",
+ guideImage:"order-guide-long.png",
+ orderButton:"הזמנה לשליחה במייל",
+ orderNote:"אין תשלום באתר. לחיצה על הכפתור תפתח הודעת מייל עם פרטי ההזמנה.",
+ emailEnding:"ניצור איתך קשר בהקדם לתיאום קבלת ההזמנה."
+};
+
+function status(message){
+ $("status").textContent = message;
+}
+
+function checkAdmin(){
+ if(auth.currentUser?.uid !== ADMIN_UID){
+  throw new Error("אין הרשאת מנהל");
+ }
+}
+
+function errorMessage(error){
+ console.error(error);
+ return error.code || error.message;
+}
+
+function safeImage(value){
+ const url = new URL(value,location.href);
+ if(!["https:","http:"].includes(url.protocol)){
+  throw new Error("כתובת תמונה לא תקינה");
+ }
+ return url.href;
+}
+
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const button=e.target.querySelector("button");
+ button.disabled=true;
+ $("loginStatus").textContent="מתחברת...";
+
+ try{
+  await signInWithEmailAndPassword(
+   auth,
+   $("loginEmail").value.trim(),
+   $("loginPassword").value
+  );
+  $("loginPassword").value="";
+  $("loginStatus").textContent="";
+ }catch(error){
+  $("loginStatus").textContent=
+   "הכניסה נכשלה: "+errorMessage(error);
+ }finally{
+  button.disabled=false;
+ }
+});
+
+$("logout").onclick=()=>signOut(auth);
+
+onAuthStateChanged(auth,async user=>{
+ $("dashboard").hidden=true;
+ $("loginPanel").hidden=false;
+
+ if(!user)return;
+
+ if(user.uid!==ADMIN_UID){
+  await signOut(auth);
+  $("loginStatus").textContent="אין לחשבון זה הרשאת מנהל.";
+  return;
+ }
+
+ $("loginPanel").hidden=true;
+ $("dashboard").hidden=false;
+ $("accountEmail").textContent=user.email;
+
+ try{
+  await loadSettings();
+  await loadProducts();
+  status("התחברת בהצלחה למערכת הניהול.");
+ }catch(error){
+  status("שגיאה בטעינת הנתונים: "+errorMessage(error));
+ }
+});
+
+async function loadSettings(){
+ const snapshot=await getDoc(doc(db,"settings","site"));
+
+ const values={
+  ...defaults,
+  ...(snapshot.exists()?snapshot.data():{})
+ };
+
+ for(const key of Object.keys(defaults)){
+  $("settingsForm").elements.namedItem(key).value=values[key];
+ }
+}
+
+$("settingsForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ try{
+  checkAdmin();
+
+  const values=Object.fromEntries(
+   new FormData(e.target).entries()
+  );
+
+  await setDoc(doc(db,"settings","site"),values);
+
+  status("הגדרות האתר נשמרו בהצלחה.");
+ }catch(error){
+  status("השמירה נכשלה: "+errorMessage(error));
+ }
+});
+
+function productData(form){
+ const data=Object.fromEntries(new FormData(form).entries());
+
+ data.price=Number(data.price);
+ data.oldPrice=Number(data.oldPrice);
+ data.sort=Number(data.sort);
+ data.active=form.elements.namedItem("active").checked;
+
+ safeImage(data.image);
+
+ return data;
+}
+
+$("addForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ try{
+  checkAdmin();
+
+  await addDoc(collection(db,"products"),productData(e.target));
+
+  e.target.reset();
+  await loadProducts();
+
+  status("המוצר החדש נשמר בהצלחה.");
+ }catch(error){
+  status("הוספת המוצר נכשלה: "+errorMessage(error));
+ }
+});
+
+async function loadProducts(){
+
+ const snapshot=await getDocs(collection(db,"products"));
+ const container=$("products");
+
+ container.replaceChildren();
+
+ const items=snapshot.docs.sort(
+  (a,b)=>(a.data().sort||0)-(b.data().sort||0)
+ );
+
+ $("seedProducts").hidden=items.length>0;
+
+ if(items.length===0){
+  container.textContent="עדיין אין מוצרים במסד הנתונים.";
+ }
+
+ for(const item of items){
+
+  const p=item.data();
+  const form=document.createElement("form");
+
+  form.className="product";
+
+  form.innerHTML=`
+   <img alt="תמונת מוצר">
+   <label>שם המוצר</label>
+   <input name="name" required>
+
+   <label>גוון</label>
+   <input name="shade">
+
+   <label>מחיר רגיל</label>
+   <input name="oldPrice" type="number"
+    min="0" step="0.01" required>
+
+   <label>מחיר מכירה</label>
+   <input name="price" type="number"
+    min="0" step="0.01" required>
+
+   <label>תמונה</label>
+   <input name="image" required>
+
+   <label>סדר תצוגה</label>
+   <input name="sort" type="number" required>
+
+   <label>תיאור</label>
+   <textarea name="description"></textarea>
+
+   <label>
+    <input name="active" type="checkbox">
+    הצגת המוצר באתר
+   </label>
+
+   <button type="submit">שמירה</button>
+   <button type="button" class="danger">מחיקה</button>
+  `;
+
+  try{
+   form.querySelector("img").src=safeImage(p.image);
+  }catch{}
+
+  for(const key of [
+   "name","shade","oldPrice","price",
+   "image","sort","description"
+  ]){
+   form.elements.namedItem(key).value=p[key]??"";
+  }
+
+  form.elements.namedItem("active").checked=p.active!==false;
+
+  form.onsubmit=async e=>{
+   e.preventDefault();
+
+   try{
+    checkAdmin();
+
+    await setDoc(
+     doc(db,"products",item.id),
+     productData(form)
+    );
+
+    await loadProducts();
+    status("פרטי המוצר עודכנו בהצלחה.");
+   }catch(error){
+    status("השמירה נכשלה: "+errorMessage(error));
+   }
+  };
+
+  form.querySelector(".danger").onclick=async()=>{
+
+   if(!confirm("האם למחוק את המוצר לצמיתות?"))return;
+
+   try{
+    checkAdmin();
+
+    await deleteDoc(doc(db,"products",item.id));
+
+    await loadProducts();
+    status("המוצר נמחק.");
+   }catch(error){
+    status("המחיקה נכשלה: "+errorMessage(error));
+   }
+  };
+
+  container.appendChild(form);
+ }
+}
+
+$("seedProducts").onclick=async()=>{
+
+ if(!confirm("לייבא את שבעת הגוונים המקוריים?"))return;
+
+ try{
+  checkAdmin();
+
+  const existing=await getDocs(collection(db,"products"));
+
+  if(!existing.empty){
+   status("כבר קיימים מוצרים. הייבוא בוטל.");
+   return;
+  }
+
+  const shades=["110","150","180","200","220","240","250"];
+  const batch=writeBatch(db);
+
+  shades.forEach((shade,index)=>{
+
+   batch.set(doc(db,"products",shade),{
+    name:"מייקאפ REVLON",
+    shade:shade,
+    oldPrice:45,
+    price:39,
+    image:shade+".jpg",
+    description:"",
+    sort:index+1,
+    active:true
+   });
+
+  });
+
+  await batch.commit();
+  await loadProducts();
+
+  status("כל שבעת הגוונים יובאו בהצלחה.");
+
+ }catch(error){
+  status("הייבוא נכשל: "+errorMessage(error));
+ }
+};
+
+</script>
+</body>
+</html>
