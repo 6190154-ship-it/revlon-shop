@@ -124,7 +124,7 @@ header > div:not(.logo) {
     color: var(--wine);
 }
 
-/* NEW LUXURY SALE BADGE */
+/* LUXURY SALE BADGE */
 
 .sale-badge {
     position: absolute;
@@ -183,8 +183,6 @@ header > div:not(.logo) {
     padding-top: 6px;
     margin-top: 2px;
 }
-
-/* GOLD SHINE ON SALE BADGE */
 
 .sale-badge::before {
     content: "";
@@ -273,10 +271,6 @@ header > div:not(.logo) {
         var(--gold),
         transparent
     );
-}
-
-.shop-products .note {
-    display: none;
 }
 
 .grid {
@@ -1612,6 +1606,14 @@ document.getElementById("orderForm").onsubmit = function(e) {
     const notes =
         document.getElementById("notes").value.trim();
 
+    if(!name || !phone) {
+
+        alert("יש למלא שם מלא ומספר טלפון");
+
+        return;
+
+    }
+
     const lines = selected.map(p => {
 
         const quantity = cart[p.id];
@@ -1621,7 +1623,7 @@ document.getElementById("orderForm").onsubmit = function(e) {
 
         return [
 
-            productName,
+            "▪ " + productName,
 
             "כמות: " + quantity +
             (quantity === 1 ? " יחידה" : " יחידות") +
@@ -1635,7 +1637,10 @@ document.getElementById("orderForm").onsubmit = function(e) {
         (s,p) => s + p.price * cart[p.id],0
     );
 
-    const separator = "━━━━━━━━━━━━━━━━━━━";
+    const separator = "━━━━━━━━━━━━━━";
+
+    const RTL = "\u200F";
+    const LTR = "\u200E";
 
     const body = [
 
@@ -1647,25 +1652,24 @@ document.getElementById("orderForm").onsubmit = function(e) {
 
         separator,
 
-        "",
-
-        "פרטי הלקוחה",
+        "◈ פרטי הלקוחה",
 
         "",
 
         "שם מלא: " + name,
 
-        "מספר טלפון: " + phone,
+        "מספר טלפון: " + LTR + phone + LTR,
 
-        ...(email ? ["כתובת מייל: " + email] : []),
+        ...(email
+            ? ["כתובת מייל: " + LTR + email + LTR]
+            : []
+        ),
 
         "",
 
         separator,
 
-        "",
-
-        "המוצרים שבחרת",
+        "◈ המוצרים שבחרת",
 
         "",
 
@@ -1673,19 +1677,15 @@ document.getElementById("orderForm").onsubmit = function(e) {
 
         "",
 
-        separator,
-
-        "",
+        "══════════════",
 
         "סה״כ לתשלום: " + money(total),
 
-        "",
-
-        separator,
+        "══════════════",
 
         "",
 
-        "הערות להזמנה:",
+        "◈ הערות להזמנה:",
 
         notes || "ללא הערות",
 
@@ -1695,17 +1695,14 @@ document.getElementById("orderForm").onsubmit = function(e) {
 
         "",
 
-        "להשלמת ההזמנה, יש ללחוץ על כפתור השליחה במייל.",
+        "להשלמת ההזמנה, לחצי על כפתור השליחה במייל.",
 
-        "",
+        "ניצור איתך קשר בהקדם לתיאום קבלת ההזמנה."
 
-        "ניצור איתך קשר בהקדם לתיאום קבלת ההזמנה.",
-
-        "",
-
-        "BLUSH BEAUTY | איפור וטיפוח"
-
-    ].join("\n");
+    ].join("\n")
+     .split("\n")
+     .map(line => line ? RTL + line : "")
+     .join("\n");
 
     const url =
         "https://mail.google.com/mail/?view=cm&fs=1" +
