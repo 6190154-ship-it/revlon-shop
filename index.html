@@ -10,7 +10,7 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Heebo:wght@400;500;600;700&display=swap');
 
-/* COLOR PALETTE */
+/* פלטת צבעים */
 
 :root {
     --cream: #fff8f3;
@@ -59,7 +59,7 @@ body {
     overflow-x: hidden;
 }
 
-/* HEADER */
+/* כותרת האתר */
 
 header {
     text-align: center;
@@ -87,7 +87,7 @@ header {
     background-size: contain;
 }
 
-/* NEW CLEAN HERO */
+/* סלוגן */
 
 .hero {
     position: relative;
@@ -113,7 +113,7 @@ header {
     margin: 0;
 }
 
-/* LUXURY SALE BADGE */
+/* עיגול המבצע */
 
 .sale-badge {
     position: absolute;
@@ -212,7 +212,7 @@ header {
     }
 }
 
-/* SHOP LAYOUT */
+/* מבנה החנות */
 
 .shop-layout {
     display: grid;
@@ -285,7 +285,7 @@ header {
     grid-auto-rows: 1fr;
 }
 
-/* ORDER GUIDE */
+/* איך מזמינים */
 
 .order-guide-image {
     grid-column: 1;
@@ -310,7 +310,7 @@ header {
     border-radius: 24px;
 }
 
-/* LARGE DECORATIVE BOTTLE */
+/* הבקבוק הגדול בצד שמאל */
 
 .beauty-hero-bottle {
     grid-column: 3;
@@ -337,7 +337,7 @@ header {
     display: none;
 }
 
-/* PRODUCT CARDS */
+/* כרטיסי המוצרים */
 
 .card {
     position: relative;
@@ -414,7 +414,7 @@ header {
     flex: 1;
 }
 
-/* PRICES */
+/* מחירים */
 
 .old-price {
     font-size: 22px;
@@ -458,7 +458,7 @@ header {
     box-shadow: 0 3px 8px #79364b26;
 }
 
-/* BUTTONS */
+/* כפתורים */
 
 button {
     font-family: Assistant,Arial,sans-serif;
@@ -500,7 +500,7 @@ button:hover {
     border-radius: 50px;
 }
 
-/* ADDITIONAL PRODUCTS */
+/* מוצרים נוספים */
 
 #moreProductsSection {
     max-width: 1250px;
@@ -523,7 +523,7 @@ button:hover {
     color: var(--wine);
 }
 
-/* SHOPPING CART */
+/* סל הקניות */
 
 .cart {
     position: relative;
@@ -623,7 +623,7 @@ button:hover {
     box-shadow: 0 5px 14px #79364b20;
 }
 
-/* ORDER FORM */
+/* טופס פרטי ההזמנה */
 
 #orderForm {
     display: grid;
@@ -688,7 +688,7 @@ button:hover {
     box-shadow: 0 0 0 3px #a83d5e19;
 }
 
-/* LUXURY ORDER BUTTON */
+/* כפתור שליחת ההזמנה */
 
 #orderForm button {
     position: relative;
@@ -767,7 +767,7 @@ textarea {
     color: #79525c;
 }
 
-/* FOOTER - MOVING CONTACT DETAILS */
+/* פס תחתון עם סרט נע */
 
 footer {
     position: relative;
@@ -855,7 +855,7 @@ footer {
     animation-play-state: paused;
 }
 
-/* FLOATING CART */
+/* כפתור סל צף */
 
 #floatingCart {
     position: fixed;
@@ -885,7 +885,7 @@ footer {
     place-items: center;
 }
 
-/* TABLET */
+/* התאמה למסכים בינוניים */
 
 @media (max-width:1200px) and (min-width:851px) {
 
@@ -936,7 +936,7 @@ footer {
 
 }
 
-/* MOBILE */
+/* התאמה לנייד */
 
 @media (max-width:850px) {
 
@@ -1098,7 +1098,7 @@ footer {
 
 }
 
-/* REDUCED MOTION */
+/* נגישות והפחתת תנועה */
 
 @media (prefers-reduced-motion:reduce) {
 
@@ -1146,7 +1146,7 @@ footer {
 
 <body>
 
-<!-- NEW CLEAN HEADER -->
+<!-- כותרת האתר -->
 
 <header>
 
@@ -1162,7 +1162,8 @@ footer {
         <span>לזמן מוגבל!</span>
     </div>
 
-<h1>מראה מושלם במחיר מפתיע!</h1>
+    <h1>מראה מושלם במחיר מפתיע!</h1>
+
     <p>REVLON COLORSTAY</p>
 
 </div>
@@ -1203,6 +1204,8 @@ footer {
 
     </div>
 
+    <!-- מוצרים נוספים -->
+
     <section id="moreProductsSection" style="display:none;">
 
         <h2>מוצרים נוספים</h2>
@@ -1210,6 +1213,8 @@ footer {
         <div class="grid" id="moreProducts"></div>
 
     </section>
+
+    <!-- סל הקניות -->
 
     <section class="cart">
 
@@ -1268,6 +1273,8 @@ footer {
     </section>
 
 </main>
+
+<!-- פס תחתון -->
 
 <footer dir="rtl">
 
@@ -1333,6 +1340,8 @@ footer {
 
 </footer>
 
+<!-- כפתור סל צף -->
+
 <button
     id="floatingCart"
     type="button"
@@ -1347,7 +1356,7 @@ footer {
 
 <script>
 
-/* PRODUCTS */
+/* רשימת הגוונים הקיימים */
 
 const products = [
     {id:7,shade:"110",price:39},
@@ -1359,13 +1368,15 @@ const products = [
     {id:6,shade:"250",price:39}
 ];
 
+/* מקום להוספת מוצרים בעתיד */
+
 const additionalProducts = [];
 
 const cart = {};
 
 const money = n => n.toLocaleString("he-IL") + " ₪";
 
-/* DISPLAY PRODUCTS */
+/* הצגת המוצרים */
 
 function renderProducts() {
 
@@ -1405,7 +1416,7 @@ function renderProducts() {
 
 }
 
-/* ADDITIONAL PRODUCTS */
+/* הצגת מוצרים נוספים */
 
 function renderAdditionalProducts() {
 
@@ -1450,7 +1461,7 @@ function renderAdditionalProducts() {
 
 }
 
-/* ADD TO CART */
+/* הוספה לסל */
 
 function add(id) {
 
@@ -1460,7 +1471,7 @@ function add(id) {
 
 }
 
-/* CHANGE QUANTITY */
+/* שינוי כמות */
 
 function change(id,delta) {
 
@@ -1476,7 +1487,7 @@ function change(id,delta) {
 
 }
 
-/* FLOATING CART COUNTER */
+/* עדכון מונה הסל הצף */
 
 function updateFloatingCart() {
 
@@ -1493,7 +1504,7 @@ function updateFloatingCart() {
 
 }
 
-/* DISPLAY CART */
+/* הצגת סל הקניות */
 
 function renderCart() {
 
@@ -1558,7 +1569,7 @@ function renderCart() {
 
 }
 
-/* SEND ORDER BY EMAIL - GMAIL */
+/* שליחת הזמנה בגימייל */
 
 document.getElementById("orderForm").onsubmit = function(e) {
 
@@ -1695,7 +1706,7 @@ document.getElementById("orderForm").onsubmit = function(e) {
 
 };
 
-/* INITIALIZE WEBSITE */
+/* הפעלת האתר */
 
 renderProducts();
 
