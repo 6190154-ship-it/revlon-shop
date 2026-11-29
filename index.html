@@ -1576,21 +1576,13 @@ document.getElementById("orderForm").onsubmit = function(e) {
 
     ].join("\n");
 
-    const url =
+   const url =
+    "https://mail.google.com/mail/?view=cm&fs=1" +
+    "&to=" + encodeURIComponent("rw46011@gmail.com") +
+    "&su=" + encodeURIComponent("הזמנה מאתר BLUSH BEAUTY") +
+    "&body=" + encodeURIComponent(body);
 
-        "mailto:rw46011@gmail.com?subject=" +
-
-        encodeURIComponent("הזמנה מאתר BLUSH BEAUTY") +
-
-        "&body=" +
-
-        encodeURIComponent(body);
-
-    window.location.href = url;
-
-    alert(
-        "נפתחה אפשרות לשליחת ההזמנה במייל. יש לאשר את השליחה בתוכנת המייל."
-    );
+window.open(url, "_blank", "noopener,noreferrer");
 
 };
 
