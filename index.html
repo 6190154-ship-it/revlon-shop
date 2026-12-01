@@ -1373,8 +1373,8 @@ const additionalProducts = [];
 
 const cart = Object.create(null);
 let storeSettings = {
- storeName:storeSettings.storeName,
- headline:"מראה מושלם במחיר מפתיע!",
+storeName:"BLUSH BEAUTY",
+    headline:"מראה מושלם במחיר מפתיע!",
  subtitle:"REVLON COLORSTAY",
  productsTitle:"בחרי את הגוון שלך",
  badgeTitle:"מחיר מיוחד",
@@ -1388,7 +1388,7 @@ let storeSettings = {
  guideImage:"order-guide-long.png",
  orderButton:"הזמנה לשליחה במייל",
  orderNote:"אין תשלום באתר. לחיצה על הכפתור תפתח הודעת מייל עם פרטי ההזמנה.",
- emailEnding:storeSettings.emailEnding
+emailEnding:"ניצור איתך קשר בהקדם לתיאום קבלת ההזמנה."
 };
 const escapeHtml = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function safeImage(v){ try { const u = new URL(v,location.href); return ["https:","http:"].includes(u.protocol) ? u.href : ""; } catch { return ""; } }
