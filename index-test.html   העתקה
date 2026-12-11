@@ -1,0 +1,3036 @@
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BLUSH BEAUTY | איפור וטיפוח</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Heebo:wght@400;500;600;700&display=swap');
+
+/* פלטת צבעים */
+
+:root {
+    --cream: #fff8f3;
+    --pink: #fce8e5;
+    --powder: #f4d7dc;
+    --rose: #edc5cf;
+    --wine: #861c3d;
+    --wine-dark: #68152f;
+    --gold: #d7aa68;
+    --gold-light: #ead3a8;
+    --text: #663c45;
+    --muted: #99747b;
+    --shadow: 0 12px 32px rgba(119,48,68,.10);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Assistant,Arial,sans-serif;
+    color: var(--text);
+    background:
+        url('makeup-top-new.png') right -4vw top -7vw / 34vw auto no-repeat,
+        radial-gradient(
+            ellipse at 5% 40%,
+            var(--powder),
+            transparent 48%
+        ),
+        radial-gradient(
+            ellipse at 95% 10%,
+            var(--rose),
+            transparent 48%
+        ),
+        linear-gradient(
+            135deg,
+            var(--pink),
+            var(--cream),
+            var(--powder)
+        );
+    overflow-x: hidden;
+}
+
+/* כותרת האתר */
+
+header {
+    text-align: center;
+    padding: 8px 15px 0;
+}
+
+.logo {
+    font-family: 'Cormorant Garamond',Georgia,serif;
+    font-size: clamp(42px,3.8vw,65px);
+    font-weight: 500;
+    letter-spacing: 5px;
+    color: var(--wine);
+    line-height: 1.05;
+}
+
+.logo::before {
+    content: "";
+    display: block;
+    width: 190px;
+    height: 24px;
+    margin: 0 auto 4px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 44'%3E%3Cpath d='M140 29 C132 22 124 15 129 9 C134 3 140 10 140 13 C146 3 155 6 154 14 C153 20 145 26 140 29Z' fill='none' stroke='%23b95c75' stroke-width='1.8'/%3E%3Cpath d='M30 21 H116 M164 21 H250' stroke='%23b95c75' stroke-width='1'/%3E%3Ccircle cx='120' cy='21' r='2' fill='%23c99b5b'/%3E%3Ccircle cx='160' cy='21' r='2' fill='%23c99b5b'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+
+/* סלוגן */
+
+.hero {
+    position: relative;
+    text-align: center;
+    padding: 12px 150px 12px;
+}
+
+.hero h1 {
+    font-family: Assistant,Arial,sans-serif;
+    font-size: clamp(28px,2.5vw,40px);
+    line-height: 1.2;
+    color: var(--wine);
+    margin: 8px 0 12px;
+    font-weight: 700;
+}
+
+.hero p {
+    font-family: 'Cormorant Garamond',Georgia,serif;
+    font-size: 27px;
+    letter-spacing: 1.5px;
+    color: var(--wine);
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* עיגול המבצע */
+
+.sale-badge {
+    position: absolute;
+    left: 6%;
+    top: -35px;
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    text-align: center;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #fffaf2;
+    background: radial-gradient(
+        circle at 25% 20%,
+        #b95070,
+        #861c3d 55%,
+        #68152f 100%
+    );
+    border: 3px solid #d7aa68;
+    outline: 1.5px solid #d7aa68;
+    outline-offset: 5px;
+    box-shadow:
+        0 12px 30px rgba(104,21,47,.23),
+        inset 0 0 16px rgba(255,223,173,.12);
+    animation: pulse 2.8s ease-in-out infinite;
+    overflow: hidden;
+    isolation: isolate;
+    z-index: 2;
+}
+
+.sale-badge strong {
+    position: relative;
+    font-family: Heebo,Arial,sans-serif;
+    font-size: 46px;
+    line-height: 1.15;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 2px 5px #68152f55;
+}
+
+.sale-badge span {
+    position: relative;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.sale-badge span:last-child {
+    color: #ffe5b9;
+    font-size: 16px;
+    border-top: 1px solid #d7aa6890;
+    padding-top: 6px;
+    margin-top: 2px;
+}
+
+.sale-badge::before {
+    content: "";
+    position: absolute;
+    top: -30%;
+    bottom: -30%;
+    left: -90%;
+    width: 55%;
+    background: linear-gradient(
+        105deg,
+        transparent,
+        rgba(255,225,170,.10),
+        rgba(255,240,205,.40),
+        rgba(255,225,170,.10),
+        transparent
+    );
+    transform: skewX(-25deg);
+    animation: badgeShine 5s ease-in-out infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes pulse {
+    0%,100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.09);
+    }
+}
+
+@keyframes badgeShine {
+    0%,60% {
+        left: -90%;
+    }
+    90%,100% {
+        left: 150%;
+    }
+}
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BLUSH BEAUTY | איפור וטיפוח</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Heebo:wght@400;500;600;700&display=swap');
+
+/* פלטת צבעים */
+
+:root {
+    --cream: #fff8f3;
+    --pink: #fce8e5;
+    --powder: #f4d7dc;
+    --rose: #edc5cf;
+    --wine: #861c3d;
+    --wine-dark: #68152f;
+    --gold: #d7aa68;
+    --gold-light: #ead3a8;
+    --text: #663c45;
+    --muted: #99747b;
+    --shadow: 0 12px 32px rgba(119,48,68,.10);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Assistant,Arial,sans-serif;
+    color: var(--text);
+    background:
+        url('makeup-top-new.png') right -4vw top -7vw / 34vw auto no-repeat,
+        radial-gradient(
+            ellipse at 5% 40%,
+            var(--powder),
+            transparent 48%
+        ),
+        radial-gradient(
+            ellipse at 95% 10%,
+            var(--rose),
+            transparent 48%
+        ),
+        linear-gradient(
+            135deg,
+            var(--pink),
+            var(--cream),
+            var(--powder)
+        );
+    overflow-x: hidden;
+}
+
+/* כותרת האתר */
+
+header {
+    text-align: center;
+    padding: 8px 15px 0;
+}
+
+.logo {
+    font-family: 'Cormorant Garamond',Georgia,serif;
+    font-size: clamp(42px,3.8vw,65px);
+    font-weight: 500;
+    letter-spacing: 5px;
+    color: var(--wine);
+    line-height: 1.05;
+}
+
+.logo::before {
+    content: "";
+    display: block;
+    width: 190px;
+    height: 24px;
+    margin: 0 auto 4px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 44'%3E%3Cpath d='M140 29 C132 22 124 15 129 9 C134 3 140 10 140 13 C146 3 155 6 154 14 C153 20 145 26 140 29Z' fill='none' stroke='%23b95c75' stroke-width='1.8'/%3E%3Cpath d='M30 21 H116 M164 21 H250' stroke='%23b95c75' stroke-width='1'/%3E%3Ccircle cx='120' cy='21' r='2' fill='%23c99b5b'/%3E%3Ccircle cx='160' cy='21' r='2' fill='%23c99b5b'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+
+/* סלוגן */
+
+.hero {
+    position: relative;
+    text-align: center;
+    padding: 12px 150px 12px;
+}
+
+.hero h1 {
+    font-family: Assistant,Arial,sans-serif;
+    font-size: clamp(28px,2.5vw,40px);
+    line-height: 1.2;
+    color: var(--wine);
+    margin: 8px 0 12px;
+    font-weight: 700;
+}
+
+.hero p {
+    font-family: 'Cormorant Garamond',Georgia,serif;
+    font-size: 27px;
+    letter-spacing: 1.5px;
+    color: var(--wine);
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* עיגול המבצע */
+
+.sale-badge {
+    position: absolute;
+    left: 6%;
+    top: -35px;
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    text-align: center;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #fffaf2;
+    background: radial-gradient(
+        circle at 25% 20%,
+        #b95070,
+        #861c3d 55%,
+        #68152f 100%
+    );
+    border: 3px solid #d7aa68;
+    outline: 1.5px solid #d7aa68;
+    outline-offset: 5px;
+    box-shadow:
+        0 12px 30px rgba(104,21,47,.23),
+        inset 0 0 16px rgba(255,223,173,.12);
+    animation: pulse 2.8s ease-in-out infinite;
+    overflow: hidden;
+    isolation: isolate;
+    z-index: 2;
+}
+
+.sale-badge strong {
+    position: relative;
+    font-family: Heebo,Arial,sans-serif;
+    font-size: 46px;
+    line-height: 1.15;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 2px 5px #68152f55;
+}
+
+.sale-badge span {
+    position: relative;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.sale-badge span:last-child {
+    color: #ffe5b9;
+    font-size: 16px;
+    border-top: 1px solid #d7aa6890;
+    padding-top: 6px;
+    margin-top: 2px;
+}
+
+.sale-badge::before {
+    content: "";
+    position: absolute;
+    top: -30%;
+    bottom: -30%;
+    left: -90%;
+    width: 55%;
+    background: linear-gradient(
+        105deg,
+        transparent,
+        rgba(255,225,170,.10),
+        rgba(255,240,205,.40),
+        rgba(255,225,170,.10),
+        transparent
+    );
+    transform: skewX(-25deg);
+    animation: badgeShine 5s ease-in-out infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes pulse {
+    0%,100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.09);
+    }
+}
+
+@keyframes badgeShine {
+    0%,60% {
+        left: -90%;
+    }
+    90%,100% {
+        left: 150%;
+    }
+}
+
+/* מבנה החנות */
+
+.shop-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0,21%)
+        minmax(0,1fr)
+        minmax(0,18%);
+    grid-template-rows: auto auto;
+    gap: 8px 18px;
+    width: 100%;
+    max-width: 1900px;
+    margin: 0 auto 32px;
+    padding: 0 18px;
+    align-items: start;
+    direction: rtl;
+}
+
+.shop-products {
+    display: contents;
+}
+
+.shop-products h2 {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    font-family: Heebo,Arial,sans-serif;
+    font-size: 29px;
+    font-weight: 600;
+    color: var(--wine);
+    margin: 8px 0;
+    text-align: center;
+}
+
+.shop-products h2::before,
+.shop-products h2::after {
+    content: '';
+    height: 1px;
+    width: 75px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold),
+        transparent
+    );
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(8,minmax(0,1fr));
+    gap: 14px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.grid > .card {
+    grid-column: span 2;
+}
+
+.grid > .card:nth-child(5) {
+    grid-column: 2 / span 2;
+}
+
+#products {
+    grid-column: 2;
+    grid-row: 2;
+    align-items: stretch;
+    grid-auto-rows: 1fr;
+}
+
+/* איך מזמינים */
+
+.order-guide-image {
+    grid-column: 1;
+    grid-row: 2;
+    position: relative;
+    align-self: start;
+    justify-self: center;
+    width: 92%;
+    min-width: 0;
+    border-radius: 24px;
+    overflow: hidden;
+    background: transparent;
+}
+
+.order-guide-image img {
+    position: static;
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: center top;
+    border-radius: 24px;
+}
+
+/* הבקבוק הגדול בצד שמאל */
+
+.beauty-hero-bottle {
+    grid-column: 3;
+    grid-row: 2;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    align-self: stretch;
+    min-width: 0;
+    pointer-events: none;
+}
+
+.beauty-hero-bottle img {
+    display: block;
+    width: 125%;
+    max-width: min(25vw,125%);
+    height: auto;
+    object-fit: contain;
+    transform: translate(12px,-12px);
+}
+
+.bottle-caption {
+    display: none;
+}
+
+/* כרטיסי המוצרים */
+
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    gap: 4px;
+    padding: 10px 9px 12px;
+    border: 2px solid white;
+    border-radius: 22px;
+    background: linear-gradient(
+        145deg,
+        var(--cream),
+        var(--pink)
+    );
+    box-shadow: 0 5px 15px #79364b1a;
+    text-align: center;
+    transition: transform .25s,box-shadow .25s;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border: 1px solid #d7aa6840;
+    border-radius: 17px;
+    pointer-events: none;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px #79364b26;
+}
+
+.photo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: clamp(145px,11.5vw,210px);
+    overflow: hidden;
+}
+
+.photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+}
+
+#products .photo {
+    padding: 8px 0;
+}
+
+#products .photo img {
+    transform: scale(1.08);
+    transform-origin: center center;
+}
+
+.bottle {
+    font-size: 65px;
+}
+
+.card h3 {
+    font-family: Heebo,Arial,sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--accent-673444,#673444);
+    margin: 4px 0;
+    min-height: 36px;
+    flex: 1;
+}
+
+/* מחירים */
+
+.old-price {
+    font-size: 22px;
+    font-weight: 700;
+    color: #302729;
+    line-height: 1.3;
+}
+
+.crossed-price {
+    position: relative;
+    display: inline-block;
+    direction: ltr;
+}
+
+.crossed-price::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 110%;
+    height: 2.5px;
+    background: #d6223b;
+    transform: translate(-50%,-50%) rotate(-25deg);
+}
+
+.price {
+    font-family: Heebo,Arial,sans-serif;
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: white;
+    background: linear-gradient(
+        135deg,
+        var(--accent-ad4564,#ad4564),
+        var(--wine)
+    );
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    padding: 4px 23px;
+    margin: 2px auto 4px;
+    box-shadow: 0 3px 8px #79364b26;
+}
+
+/* כפתורים */
+
+button {
+    font-family: Assistant,Arial,sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: white;
+    background: linear-gradient(
+        135deg,
+        var(--accent-ac4b69,#ac4b69),
+        var(--wine)
+    );
+    border: 1px solid var(--accent-b66b80,#b66b80);
+    border-radius: 12px;
+    padding: 10px 17px;
+    cursor: pointer;
+    box-shadow: 0 3px 8px #79364b26;
+}
+
+button:hover {
+    background: linear-gradient(
+        135deg,
+        var(--wine),
+        var(--wine-dark)
+    );
+}
+
+.card button {
+    width: 96%;
+    min-height: 34px;
+    padding: 7px 5px;
+    margin-top: auto;
+    font-size: 14px;
+    border-radius: 30px;
+}
+
+#products .card button {
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 50px;
+}
+
+/* מוצרים נוספים */
+
+#moreProductsSection {
+    max-width: 1250px;
+    margin: 35px auto;
+    padding: 25px;
+    border-radius: 24px;
+    background: linear-gradient(
+        145deg,
+        var(--cream),
+        var(--pink)
+    );
+    border: 1px solid var(--gold);
+    box-shadow: var(--shadow);
+}
+
+#moreProductsSection h2 {
+    text-align: center;
+    font-family: Heebo,Arial,sans-serif;
+    font-size: 29px;
+    color: var(--wine);
+}
+
+/* סל הקניות */
+
+.cart {
+    position: relative;
+    max-width: 1100px;
+    width: calc(100% - 40px);
+    margin: 45px auto 35px;
+    padding: clamp(22px,3vw,42px);
+    background: linear-gradient(
+        145deg,
+        var(--cream),
+        var(--pink)
+    );
+    border: 1px solid var(--gold);
+    border-radius: 28px;
+    box-shadow:
+        0 14px 36px #79364b15,
+        inset 0 0 0 4px #ffffffa8;
+    scroll-margin-top: 20px;
+}
+
+.cart h2 {
+    font-family: Heebo,Arial,sans-serif;
+    font-size: 27px;
+    font-weight: 600;
+    color: var(--wine);
+    border-bottom: 1px solid #ead4ce;
+    text-align: center;
+    margin: 10px 0 22px;
+    padding-bottom: 20px;
+}
+
+.cart h2::after {
+    content: '';
+    display: block;
+    width: 100px;
+    height: 1px;
+    margin: 12px auto 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold),
+        transparent
+    );
+}
+
+.cart h3 {
+    color: var(--wine);
+    font-size: 23px;
+    font-weight: 700;
+}
+
+#cartItems {
+    color: var(--accent-79525c,#79525c);
+    font-size: 17px;
+    line-height: 1.8;
+    background: var(--cream);
+    border: 1px solid var(--rose);
+    border-radius: 17px;
+    padding: 18px 22px;
+}
+
+#cartItems.is-empty {
+    text-align: center;
+}
+
+.item {
+    padding: 13px 4px;
+    border-bottom: 1px solid #f0dfe0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+#cartItems .item:last-child {
+    border-bottom: 0;
+}
+
+#cartItems .small {
+    min-width: 34px;
+    padding: 5px 9px;
+    border-radius: 50%;
+}
+
+#total {
+    display: table;
+    margin: 22px auto 32px;
+    padding: 12px 30px;
+    border: 1px solid var(--gold);
+    border-radius: 50px;
+    color: #fff;
+    background: linear-gradient(
+        135deg,
+        var(--accent-ad4564,#ad4564),
+        var(--wine)
+    );
+    box-shadow: 0 5px 14px #79364b20;
+}
+
+/* טופס פרטי ההזמנה */
+
+#orderForm {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    max-width: 880px;
+    margin: 22px auto 0;
+    gap: 16px;
+}
+
+#orderForm input,
+#orderForm textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 15px 18px;
+    margin: 0;
+    border: 1px solid var(--rose);
+    border-radius: 15px;
+    background: var(--cream);
+    color: var(--accent-603b45,#603b45);
+    font-family: Assistant,Arial,sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    transition: border .2s ease,box-shadow .2s ease;
+}
+
+#orderForm input {
+    min-height: 56px;
+}
+
+#orderForm input::placeholder,
+#orderForm textarea::placeholder {
+    color: var(--accent-80535f,#80535f);
+    opacity: 1;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+#orderForm input[type="tel"] {
+    direction: ltr;
+    text-align: right;
+}
+
+#orderForm input[type="tel"]::placeholder {
+    direction: rtl;
+    text-align: right;
+}
+
+#orderForm input[type=email] {
+    grid-column: 1 / -1;
+}
+
+#orderForm textarea {
+    grid-column: 1 / -1;
+    min-height: 110px;
+    resize: vertical;
+}
+
+#orderForm input:focus,
+#orderForm textarea:focus {
+    outline: none;
+    border-color: #a83d5e;
+    box-shadow: 0 0 0 3px #a83d5e19;
+}
+
+/* כפתור שליחת ההזמנה */
+
+#orderForm button {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(100%,540px);
+    min-width: 0;
+    min-height: 58px;
+    margin-top: 10px;
+    padding: 14px 25px;
+    border-radius: 40px;
+    border: 1px solid var(--gold);
+    font-size: 20px;
+    background: linear-gradient(
+        120deg,
+        var(--accent-ac4b69,#ac4b69),
+        var(--wine)
+    );
+    box-shadow: 0 9px 22px #79364b30;
+}
+
+#orderForm button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -80%;
+    width: 45%;
+    background: linear-gradient(
+        105deg,
+        transparent 0%,
+        rgba(215,170,104,.08) 25%,
+        rgba(255,232,185,.35) 50%,
+        rgba(215,170,104,.08) 75%,
+        transparent 100%
+    );
+    transform: skewX(-25deg);
+    animation: goldShine 5.5s ease-in-out infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes goldShine {
+    0%,65% {
+        left: -80%;
+    }
+    90%,100% {
+        left: 145%;
+    }
+}
+
+#orderForm button:hover {
+    background: linear-gradient(
+        120deg,
+        var(--wine),
+        var(--wine-dark)
+    );
+}
+
+input,
+textarea {
+    font-family: Assistant,Arial,sans-serif;
+}
+
+.note {
+    font-size: 14px;
+    color: #92747a;
+    line-height: 1.8;
+}
+
+.cart > .note {
+    text-align: center;
+    margin: 24px auto 0;
+    color: var(--accent-79525c,#79525c);
+}
+
+/* פס תחתון עם סרט נע */
+
+footer {
+    position: relative;
+    background: linear-gradient(
+        110deg,
+        var(--wine),
+        var(--accent-a54160,#a54160),
+        var(--wine)
+    );
+    color: white;
+    padding: 23px 0;
+    margin-top: 45px;
+    border-top: 2px solid var(--gold);
+    box-shadow: 0 -5px 20px rgba(132,43,69,.08);
+    overflow: hidden;
+}
+
+.footer-marquee {
+    width: 100%;
+    overflow: hidden;
+    direction: ltr;
+}
+
+.footer-track {
+    display: flex;
+    width: max-content;
+    animation: footerScroll 35s linear infinite;
+    will-change: transform;
+}
+
+.footer-row {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 25px;
+    padding: 0 45px;
+    min-width: 100vw;
+    direction: rtl;
+}
+
+.footer-row span,
+.footer-row a {
+    color: white;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    text-decoration: none;
+    white-space: nowrap;
+    font-family: Assistant,Arial,sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.footer-row a:hover {
+    color: #ffe5bf;
+}
+
+.footer-brand {
+    font-family: 'Cormorant Garamond',Georgia,serif !important;
+    font-size: 29px !important;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+.footer-divider {
+    width: 1px;
+    height: 25px;
+    background: rgba(255,255,255,.55);
+}
+
+@keyframes footerScroll {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.footer-marquee:hover .footer-track,
+.footer-marquee:focus-within .footer-track {
+    animation-play-state: paused;
+}
+
+/* כפתור סל צף */
+
+#floatingCart {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--gold);
+    border-radius: 40px;
+    padding: 12px 18px;
+    background: linear-gradient(
+        135deg,
+        var(--accent-ad4564,#ad4564),
+        var(--wine)
+    );
+}
+
+#floatingCartCount {
+    background: var(--cream);
+    color: var(--wine);
+    border-radius: 50%;
+    min-width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+}
+
+/* התאמה למסכים בינוניים */
+
+@media (max-width:1200px) and (min-width:851px) {
+
+    .shop-layout {
+        grid-template-columns: 21% minmax(0,1fr) 16%;
+        gap: 10px;
+        padding: 0 10px;
+    }
+
+    .grid {
+        gap: 8px;
+    }
+
+    .card {
+        padding: 8px 5px;
+    }
+
+    .card h3 {
+        font-size: 14px;
+    }
+
+    .price {
+        font-size: 23px;
+        padding: 4px 15px;
+    }
+
+    .beauty-hero-bottle img {
+        width: 115%;
+    }
+
+    .sale-badge {
+        left: 3%;
+        width: 125px;
+        height: 125px;
+    }
+
+    .sale-badge strong {
+        font-size: 39px;
+    }
+
+    .sale-badge span {
+        font-size: 16px;
+    }
+
+    .sale-badge span:last-child {
+        font-size: 14px;
+    }
+
+}
+
+/* התאמה לנייד */
+
+@media (max-width:850px) {
+
+    body {
+        background-size: 200px auto,auto,auto,auto;
+        background-position:
+            right -75px top -40px,
+            center,
+            center,
+            center;
+    }
+
+    .logo {
+        font-size: 43px;
+        letter-spacing: 2px;
+    }
+
+    .hero {
+        padding: 15px 12px;
+    }
+
+    .sale-badge {
+        position: relative;
+        top: auto;
+        left: auto;
+        margin: 12px auto 22px;
+        width: 130px;
+        height: 130px;
+    }
+
+    .sale-badge strong {
+        font-size: 40px;
+    }
+
+    .sale-badge span {
+        font-size: 16px;
+    }
+
+    .sale-badge span:last-child {
+        font-size: 15px;
+    }
+
+    .shop-layout {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        padding: 0 12px;
+        gap: 18px;
+    }
+
+    .shop-products {
+        display: block;
+        order: 1;
+        width: 100%;
+    }
+
+    .shop-products h2 {
+        font-size: 26px;
+        margin: 0 0 15px;
+    }
+
+    .grid {
+        grid-template-columns: repeat(4,minmax(0,1fr));
+        gap: 10px;
+    }
+
+    .grid > .card,
+    .grid > .card:nth-child(5) {
+        grid-column: span 2;
+    }
+
+    .photo {
+        height: 165px;
+    }
+
+    .card h3 {
+        font-size: 14px;
+    }
+
+    .price {
+        font-size: 23px;
+    }
+
+    #products .card button {
+        font-size: 14px;
+    }
+
+    .order-guide-image {
+        order: 2;
+        align-self: center;
+        width: min(92%,330px);
+    }
+
+    .order-guide-image img {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+
+    .beauty-hero-bottle {
+        order: 3;
+        width: 100%;
+    }
+
+    .beauty-hero-bottle img {
+        width: 220px;
+        max-width: 75%;
+        transform: none;
+    }
+
+    .cart {
+        width: calc(100% - 24px);
+        padding: 24px 16px;
+        margin: 25px auto;
+    }
+
+    #cartItems {
+        padding: 14px;
+    }
+
+    #orderForm {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    #orderForm input,
+    #orderForm textarea,
+    #orderForm input::placeholder,
+    #orderForm textarea::placeholder {
+        font-size: 18px;
+    }
+
+    #orderForm button {
+        min-width: 0;
+        width: 100%;
+        font-size: 18px;
+    }
+
+    .footer-row {
+        gap: 22px;
+        padding: 0 30px;
+    }
+
+    .footer-row span,
+    .footer-row a {
+        font-size: 18px;
+    }
+
+    footer {
+        padding-bottom: 80px;
+    }
+
+    #floatingCart {
+        bottom: 15px;
+        right: 15px;
+        padding: 10px 14px;
+    }
+
+}
+
+/* נגישות והפחתת תנועה */
+
+@media (prefers-reduced-motion:reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .sale-badge {
+        animation: none;
+    }
+
+    .sale-badge::before {
+        animation: none;
+        display: none;
+    }
+
+    .card {
+        transition: none;
+    }
+
+    #orderForm button::before {
+        animation: none;
+        display: none;
+    }
+
+    .footer-track {
+        animation: none;
+        width: 100%;
+    }
+
+    .footer-row {
+        width: 100%;
+        min-width: 0;
+        flex-wrap: wrap;
+    }
+
+    .footer-row[aria-hidden="true"] {
+        display: none;
+    }
+
+}
+
+[hidden]{display:none!important}
+#categoryNav{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:12px auto 22px;padding:0 12px}
+#categoryNav button[aria-pressed="false"]{background:var(--cream);color:var(--wine);border:1px solid var(--gold)}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <div class="logo" id="storeLogo">
+        BLUSH BEAUTY
+    </div>
+</header>
+
+<section class="hero">
+
+    <div class="sale-badge">
+        <span id="badgeTitle">מחיר מיוחד</span>
+        <strong id="badgePrice">39 ₪</strong>
+        <span id="badgeSubtitle">לזמן מוגבל!</span>
+    </div>
+
+    <h1 id="headline">
+        מראה מושלם במחיר מפתיע!
+    </h1>
+
+    <p id="subtitle">
+        REVLON COLORSTAY
+    </p>
+
+</section>
+
+<!-- לשוניות עתידיות -->
+
+<nav id="categoryNav"
+     aria-label="קטגוריות מוצרים"
+     hidden>
+</nav>
+
+<main>
+
+    <div class="shop-layout">
+
+        <!-- הוראות הזמנה -->
+
+        <aside class="order-guide-image">
+
+            <img
+                id="guideImage"
+                src="order-guide-long.png"
+                alt="איך מזמינים"
+            >
+
+        </aside>
+
+        <!-- אזור המוצרים הראשי -->
+
+        <section class="shop-products">
+
+            <h2 id="productsTitle">
+                בחרי את הגוון שלך
+            </h2>
+
+            <div class="grid" id="products">
+            </div>
+
+        </section>
+
+        <!-- הבקבוק הגדול בצד שמאל -->
+
+        <div class="beauty-hero-bottle">
+
+            <img
+                id="heroImage"
+                src="hero-bottle-wrap.png"
+                alt="REVLON COLORSTAY"
+            >
+
+            <div class="bottle-caption">
+                REVLON COLORSTAY
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- מוצרים נוספים -->
+
+    <section id="moreProductsSection" hidden>
+
+        <h2 id="moreProductsTitle">
+            מוצרים נוספים
+        </h2>
+
+        <div class="grid" id="moreProducts">
+        </div>
+
+    </section>
+
+    <!-- סל הקניות -->
+
+    <section class="cart" id="cartSection">
+
+        <h2>סל הקניות</h2>
+
+        <div id="cartItems" class="is-empty">
+            סל הקניות שלך עדיין ריק
+        </div>
+
+        <h3 id="total">
+            סה"כ: 0 ₪
+        </h3>
+
+        <h2>פרטי ההזמנה</h2>
+
+        <form id="orderForm">
+
+            <input
+                type="text"
+                id="customer"
+                name="customer"
+                placeholder="שם מלא"
+                autocomplete="name"
+                required
+            >
+
+            <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="מספר טלפון"
+                autocomplete="tel"
+                required
+            >
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="כתובת מייל (לא חובה)"
+                autocomplete="email"
+            >
+
+            <textarea
+                id="notes"
+                name="notes"
+                placeholder="הערות להזמנה (לא חובה)"
+            ></textarea>
+
+            <button type="submit" id="orderButton">
+                הזמנה לשליחה במייל
+            </button>
+
+        </form>
+
+        <p class="note" id="orderNote">
+            אין תשלום באתר. לחיצה על הכפתור תפתח הודעה בגימייל עם פרטי ההזמנה. יש לשלוח אותה כדי להעביר את הבקשה.
+        </p>
+
+    </section>
+
+</main>
+
+<!-- פס תחתון עם סרט נע -->
+
+<footer>
+
+    <div class="footer-marquee">
+
+        <div class="footer-track">
+
+            <div class="footer-row">
+
+                <span class="footer-brand"
+                      data-store-name>
+                    BLUSH BEAUTY
+                </span>
+
+                <span class="footer-divider"></span>
+
+                <span>
+                    הגוונים המבוקשים
+                </span>
+
+                <span class="footer-divider"></span>
+
+                <span data-pickup>
+                    איסוף ממרכז בני ברק בתיאום מראש
+                </span>
+
+                <span class="footer-divider"></span>
+
+                <a href="tel:0533190439"
+                   data-store-phone>
+                    053-3190439
+                </a>
+
+                <span class="footer-divider"></span>
+
+                <a href="mailto:rw46011@gmail.com"
+                   data-store-email>
+                    rw46011@gmail.com
+                </a>
+
+                <span class="footer-divider"></span>
+
+            </div>
+
+            <!-- שכפול הפס לצורך תנועה רציפה -->
+
+            <div class="footer-row" aria-hidden="true">
+
+                <span class="footer-brand"
+                      data-store-name>
+                    BLUSH BEAUTY
+                </span>
+
+                <span class="footer-divider"></span>
+
+                <span>
+                    הגוונים המבוקשים
+                </span>
+
+                <span class="footer-divider"></span>
+
+                <span data-pickup>
+                    איסוף ממרכז בני ברק בתיאום מראש
+                </span>
+
+                <span class="footer-divider"></span>
+
+                <a href="tel:0533190439"
+                   data-store-phone
+                   tabindex="-1">
+                    053-3190439
+                </a>
+
+                <span class="footer-divider"></span>
+
+                <a href="mailto:rw46011@gmail.com"
+                   data-store-email
+                   tabindex="-1">
+                    rw46011@gmail.com
+                </a>
+
+                <span class="footer-divider"></span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- כפתור סל קניות צף -->
+
+<button
+    type="button"
+    id="floatingCart"
+    onclick="document.getElementById('cartSection').scrollIntoView({behavior:'smooth'})"
+>
+
+    <span>🛒 סל הקניות</span>
+
+    <span id="floatingCartCount">0</span>
+
+</button>
+
+<script>
+
+/* הגדרות ברירת המחדל */
+
+let storeSettings = {
+    storeName: "BLUSH BEAUTY",
+    headline: "מראה מושלם במחיר מפתיע!",
+    subtitle: "REVLON COLORSTAY",
+    productsTitle: "בחרי את הגוון שלך",
+    badgeTitle: "מחיר מיוחד",
+    badgePrice: "39 ₪",
+    badgeSubtitle: "לזמן מוגבל!",
+    phone: "053-3190439",
+    email: "rw46011@gmail.com",
+    pickup: "איסוף ממרכז בני ברק בתיאום מראש",
+    backgroundImage: "makeup-top-new.png",
+    heroImage: "hero-bottle-wrap.png",
+    guideImage: "order-guide-long.png",
+    orderButton: "הזמנה לשליחה במייל",
+    orderNote: "אין תשלום באתר. לחיצה על הכפתור תפתח הודעה בגימייל עם פרטי ההזמנה. יש לשלוח אותה כדי להעביר את הבקשה.",
+    emailEnding: "ניצור איתך קשר בהקדם לתיאום קבלת ההזמנה.",
+    showTabs: false,
+    categories: [
+        {
+            id: "main",
+            name: "מייקאפ REVLON",
+            active: true,
+            sort: 1
+        },
+        {
+            id: "additional",
+            name: "מוצרים נוספים",
+            active: true,
+            sort: 2
+        }
+    ],
+    colors: {}
+};
+
+/* הגוונים המקוריים */
+
+const originalShades = [
+    "110",
+    "150",
+    "180",
+    "200",
+    "220",
+    "240",
+    "250"
+];
+
+let products = originalShades.map((shade,index) => ({
+    id: shade,
+    name: "מייקאפ REVLON",
+    shade: shade,
+    oldPrice: 45,
+    price: 39,
+    image: shade + ".jpg",
+    sort: index + 1,
+    description: "",
+    active: true,
+    category: "main"
+}));
+
+let selectedCategory = "main";
+
+const cart = Object.create(null);
+
+const $ = id => document.getElementById(id);
+
+/* הצגת סכומים */
+
+function money(value) {
+    return Number(value || 0).toLocaleString(
+        "he-IL",
+        {
+            maximumFractionDigits: 2
+        }
+    ) + " ₪";
+}
+
+/* יצירת רכיבים בטוחים */
+
+function makeElement(tag,className,text) {
+
+    const element = document.createElement(tag);
+
+    if (className) {
+        element.className = className;
+    }
+
+    if (text !== undefined) {
+        element.textContent = text;
+    }
+
+    return element;
+}
+
+/* בדיקת כתובת תמונה */
+
+function safeImage(value) {
+
+    if (!value) return "";
+
+    const source = String(value).trim();
+
+    if (/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/i.test(source)) {
+        return source;
+    }
+
+    try {
+
+        const url = new URL(
+            source,
+            window.location.href
+        );
+
+        if (
+            url.protocol === "https:" ||
+            url.protocol === "http:"
+        ) {
+            return url.href;
+        }
+
+    } catch (error) {
+        console.warn("Invalid image URL",error);
+    }
+
+    return "";
+}
+
+/* שיוך מוצר לקטגוריה */
+
+function getProductCategory(product) {
+
+    if (product.category) {
+        return product.category;
+    }
+
+    return originalShades.includes(
+        String(product.shade)
+    ) ? "main" : "additional";
+}
+
+/* יצירת כרטיס מוצר */
+
+function createProductCard(product) {
+
+    const card = makeElement(
+        "article",
+        "card"
+    );
+
+    const photo = makeElement(
+        "div",
+        "photo"
+    );
+
+    const image = document.createElement("img");
+
+    const imageSource = safeImage(product.image);
+
+    if (imageSource) {
+        image.src = imageSource;
+    }
+
+    image.alt = [
+        product.name,
+        product.shade
+    ].filter(Boolean).join(" ");
+
+    image.loading = "lazy";
+
+    photo.appendChild(image);
+
+    card.appendChild(photo);
+
+    const title = makeElement(
+        "h3",
+        "",
+        [
+            product.name,
+            product.shade
+                ? "גוון " + product.shade
+                : ""
+        ].filter(Boolean).join(" ")
+    );
+
+    card.appendChild(title);
+
+    if (product.description) {
+
+        const description = makeElement(
+            "p",
+            "note",
+            product.description
+        );
+
+        description.style.margin = "2px 0";
+
+        card.appendChild(description);
+    }
+
+    /* מחיר קודם */
+
+    if (
+        Number(product.oldPrice) >
+        Number(product.price)
+    ) {
+
+        const oldPrice = makeElement(
+            "div",
+            "old-price"
+        );
+
+        const crossed = makeElement(
+            "span",
+            "crossed-price",
+            money(product.oldPrice)
+        );
+
+        oldPrice.appendChild(crossed);
+
+        card.appendChild(oldPrice);
+    }
+
+    /* מחיר מבצע */
+
+    const price = makeElement(
+        "div",
+        "price",
+        money(product.price)
+    );
+
+    card.appendChild(price);
+
+    /* כפתור הוספה לסל */
+
+    const button = makeElement(
+        "button",
+        "",
+        "הוספה לסל"
+    );
+
+    button.type = "button";
+
+    button.addEventListener("click",() => {
+
+        addToCart(product.id);
+
+        button.textContent = "✓ נוסף לסל";
+
+        clearTimeout(button.feedbackTimer);
+
+        button.feedbackTimer = setTimeout(() => {
+            button.textContent = "הוספה לסל";
+        },900);
+
+    });
+
+    card.appendChild(button);
+
+    return card;
+}
+
+/* קטגוריות ולשוניות */
+
+function getActiveCategories() {
+
+    const categories = Array.isArray(
+        storeSettings.categories
+    ) ? storeSettings.categories : [];
+
+    return categories
+        .filter(category => category.active !== false)
+        .sort((a,b) =>
+            Number(a.sort || 0) -
+            Number(b.sort || 0)
+        );
+}
+
+function renderCategoryNav() {
+
+    const nav = $("categoryNav");
+
+    nav.replaceChildren();
+
+    const categories = getActiveCategories();
+
+    nav.hidden = (
+        storeSettings.showTabs !== true ||
+        categories.length === 0
+    );
+
+    if (nav.hidden) return;
+
+    if (
+        !categories.some(
+            category => category.id === selectedCategory
+        )
+    ) {
+        selectedCategory = categories[0].id;
+    }
+
+    categories.forEach(category => {
+
+        const button = makeElement(
+            "button",
+            "",
+            category.name
+        );
+
+        button.type = "button";
+
+        button.setAttribute(
+            "aria-pressed",
+            String(category.id === selectedCategory)
+        );
+
+        button.addEventListener("click",() => {
+
+            selectedCategory = category.id;
+
+            renderProducts();
+
+        });
+
+        nav.appendChild(button);
+
+    });
+}
+
+/* הצגת המוצרים באתר */
+
+function renderProducts() {
+
+    renderCategoryNav();
+
+    const mainGrid = $("products");
+
+    const moreGrid = $("moreProducts");
+
+    const moreSection = $("moreProductsSection");
+
+    mainGrid.replaceChildren();
+
+    moreGrid.replaceChildren();
+
+    const activeProducts = products
+        .filter(product => product.active !== false)
+        .sort((a,b) =>
+            Number(a.sort || 0) -
+            Number(b.sort || 0)
+        );
+
+    const categories = getActiveCategories();
+
+    const allCategories = Array.isArray(
+        storeSettings.categories
+    ) ? storeSettings.categories : [];
+
+    const hiddenIds = new Set(
+        allCategories
+            .filter(category => category.active === false)
+            .map(category => category.id)
+    );
+
+    const visibleProducts = activeProducts.filter(
+        product => !hiddenIds.has(
+            getProductCategory(product)
+        )
+    );
+
+    /* מצב לשוניות מופעל */
+
+    if (
+        storeSettings.showTabs === true &&
+        categories.length > 0
+    ) {
+
+        const current = categories.find(
+            category => category.id === selectedCategory
+        );
+
+        $("productsTitle").textContent =
+            selectedCategory === "main"
+                ? storeSettings.productsTitle
+                : current?.name || "מוצרים";
+
+        const filtered = visibleProducts.filter(
+            product =>
+                getProductCategory(product) === selectedCategory
+        );
+
+        filtered.forEach(product => {
+
+            mainGrid.appendChild(
+                createProductCard(product)
+            );
+
+        });
+
+        if (filtered.length === 0) {
+
+            const message = makeElement(
+                "p",
+                "note",
+                "בקרוב יתווספו מוצרים לקטגוריה זו"
+            );
+
+            message.style.gridColumn = "1 / -1";
+
+            message.style.textAlign = "center";
+
+            mainGrid.appendChild(message);
+        }
+
+        moreSection.hidden = true;
+
+        return;
+    }
+
+    /* מצב רגיל ללא לשוניות */
+
+    $("productsTitle").textContent =
+        storeSettings.productsTitle;
+
+    const mainProducts = visibleProducts.filter(
+        product => getProductCategory(product) === "main"
+    );
+
+    const additionalProducts = visibleProducts.filter(
+        product => getProductCategory(product) !== "main"
+    );
+
+    mainProducts.forEach(product => {
+
+        mainGrid.appendChild(
+            createProductCard(product)
+        );
+
+    });
+
+    additionalProducts.forEach(product => {
+
+        moreGrid.appendChild(
+            createProductCard(product)
+        );
+
+    });
+
+    moreSection.hidden =
+        additionalProducts.length === 0;
+}
+
+/* הוספה לסל הקניות */
+
+function addToCart(id) {
+
+    const key = String(id);
+
+    const product = products.find(
+        item => String(item.id) === key
+    );
+
+    if (!product || product.active === false) {
+        return;
+    }
+
+    if (cart[key]) {
+
+        cart[key].quantity += 1;
+
+    } else {
+
+        cart[key] = {
+            product: {...product},
+            quantity: 1
+        };
+
+    }
+
+    renderCart();
+}
+
+/* שינוי כמות */
+
+function changeQuantity(id,change) {
+
+    const key = String(id);
+
+    if (!cart[key]) return;
+
+    cart[key].quantity += change;
+
+    if (cart[key].quantity <= 0) {
+
+        delete cart[key];
+
+    }
+
+    renderCart();
+}
+
+/* חישוב מחיר כולל */
+
+function calculateTotal() {
+
+    return Object.values(cart).reduce(
+        (total,item) =>
+            total +
+            Number(item.product.price) *
+            item.quantity,
+        0
+    );
+}
+
+/* הצגת סל הקניות */
+
+function renderCart() {
+
+    const container = $("cartItems");
+
+    container.replaceChildren();
+
+    const entries = Object.entries(cart);
+
+    let totalQuantity = 0;
+
+    container.classList.toggle(
+        "is-empty",
+        entries.length === 0
+    );
+
+    if (entries.length === 0) {
+
+        container.textContent =
+            "סל הקניות שלך עדיין ריק";
+
+    }
+
+    entries.forEach(([id,item]) => {
+
+        const product = item.product;
+
+        totalQuantity += item.quantity;
+
+        const row = makeElement(
+            "div",
+            "item"
+        );
+
+        const details = makeElement(
+            "div",
+            "",
+            [
+                product.name,
+                product.shade
+                    ? "גוון " + product.shade
+                    : ""
+            ].filter(Boolean).join(" ")
+        );
+
+        const controls = makeElement(
+            "div"
+        );
+
+        controls.style.display = "flex";
+
+        controls.style.alignItems = "center";
+
+        controls.style.gap = "8px";
+
+        const minus = makeElement(
+            "button",
+            "small",
+            "−"
+        );
+
+        minus.type = "button";
+
+        minus.setAttribute(
+            "aria-label",
+            "הפחתת כמות"
+        );
+
+        minus.addEventListener(
+            "click",
+            () => changeQuantity(id,-1)
+        );
+
+        const quantity = makeElement(
+            "span",
+            "",
+            String(item.quantity)
+        );
+
+        const plus = makeElement(
+            "button",
+            "small",
+            "+"
+        );
+
+        plus.type = "button";
+
+        plus.setAttribute(
+            "aria-label",
+            "הגדלת כמות"
+        );
+
+        plus.addEventListener(
+            "click",
+            () => changeQuantity(id,1)
+        );
+
+        controls.append(
+            minus,
+            quantity,
+            plus
+        );
+
+        const amount = makeElement(
+            "strong",
+            "",
+            money(
+                Number(product.price) *
+                item.quantity
+            )
+        );
+
+        row.append(
+            details,
+            controls,
+            amount
+        );
+
+        container.appendChild(row);
+
+    });
+
+    $("total").textContent =
+        'סה"כ: ' + money(calculateTotal());
+
+    $("floatingCartCount").textContent =
+        String(totalQuantity);
+}
+
+/* שליחת הזמנה בגימייל */
+
+$("orderForm").addEventListener("submit",event => {
+
+    event.preventDefault();
+
+    const entries = Object.values(cart);
+
+    if (entries.length === 0) {
+
+        alert("יש להוסיף לפחות מוצר אחד לסל הקניות.");
+
+        return;
+    }
+
+    const customer = $("customer").value.trim();
+
+    const phone = $("phone").value.trim();
+
+    const email = $("email").value.trim();
+
+    const notes = $("notes").value.trim();
+
+    if (!customer || !phone) {
+
+        alert("יש למלא שם מלא ומספר טלפון.");
+
+        return;
+    }
+
+    const rtl = "\u200F";
+
+    const separator = "━━━━━━━━━━━━━━━━━━━━";
+
+    const lines = [
+
+        storeSettings.storeName,
+
+        "הזמנה חדשה מהאתר",
+
+        "",
+
+        separator,
+
+        "פרטי הלקוחה:",
+
+        "שם: " + customer,
+
+        "טלפון: " + phone,
+
+        "מייל: " + (email || "לא צוין"),
+
+        "",
+
+        separator,
+
+        "פרטי ההזמנה:",
+
+        ""
+
+    ];
+
+    entries.forEach(item => {
+
+        const product = item.product;
+
+        lines.push(
+
+            product.name +
+            (
+                product.shade
+                    ? " | גוון " + product.shade
+                    : ""
+            ),
+
+            "כמות: " + item.quantity,
+
+            "מחיר ליחידה: " +
+                money(product.price),
+
+            'סה"כ למוצר: ' +
+                money(
+                    Number(product.price) *
+                    item.quantity
+                ),
+
+            ""
+
+        );
+
+    });
+
+    lines.push(
+
+        separator,
+
+        'סה"כ לתשלום: ' +
+            money(calculateTotal()),
+
+        "",
+
+        "הערות להזמנה:",
+
+        notes || "ללא הערות",
+
+        "",
+
+        separator,
+
+        storeSettings.pickup,
+
+        "",
+
+        storeSettings.emailEnding
+
+    );
+
+    const subject =
+        "הזמנה חדשה | " +
+        storeSettings.storeName +
+        " | " +
+        customer;
+
+    const body = lines.map(
+        line => rtl + line
+    ).join("\n");
+
+    const gmailUrl =
+        "https://mail.google.com/mail/?view=cm&fs=1" +
+        "&to=" +
+        encodeURIComponent(storeSettings.email) +
+        "&su=" +
+        encodeURIComponent(subject) +
+        "&body=" +
+        encodeURIComponent(body);
+
+    window.open(
+        gmailUrl,
+        "_blank",
+        "noopener,noreferrer"
+    );
+
+});
+
+/* הצגה ראשונית */
+
+renderProducts();
+
+renderCart();
+
+</script>
+
+<script type="module">
+
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+    getFirestore,
+    collection,
+    doc,
+    getDocs,
+    getDoc
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+/* חיבור לפרויקט Firebase */
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCf2OPjdixM62ubY5TZwmHb6IDLWHD7tZQ",
+    authDomain: "blush-beauty-f841a.firebaseapp.com",
+    projectId: "blush-beauty-f841a",
+    storageBucket: "blush-beauty-f841a.firebasestorage.app",
+    messagingSenderId: "102202002855",
+    appId: "1:102202002855:web:a817892c609e97a496fa82"
+};
+
+const app = initializeApp(firebaseConfig);
+
+const db = getFirestore(app);
+
+/* פלטת הצבעים המקורית */
+
+const paletteDefaults = {
+    cream: "#fff8f3",
+    pink: "#fce8e5",
+    powder: "#f4d7dc",
+    rose: "#edc5cf",
+    wine: "#861c3d",
+    "wine-dark": "#68152f",
+    gold: "#d7aa68",
+    "gold-light": "#ead3a8",
+    text: "#663c45",
+    muted: "#99747b"
+};
+
+/* בדיקת תקינות צבע */
+
+function validColor(value) {
+
+    return typeof value === "string" &&
+        /^#[0-9a-f]{6}$/i.test(value);
+
+}
+
+/* עדכון צבעי האתר */
+
+function applyColors(palette) {
+
+    const root = document.documentElement;
+
+    const colors = palette || {};
+
+    Object.entries(paletteDefaults).forEach(
+        ([key,defaultValue]) => {
+
+            const value = validColor(colors[key])
+                ? colors[key]
+                : defaultValue;
+
+            root.style.setProperty(
+                "--" + key,
+                value
+            );
+
+        }
+    );
+
+    const accentColors = {
+        "b95070": "wine",
+        "ad4564": "wine",
+        "ac4b69": "wine",
+        "a54160": "wine",
+        "b66b80": "wine",
+        "673444": "text",
+        "603b45": "text",
+        "80535f": "text",
+        "79525c": "text"
+    };
+
+    Object.entries(accentColors).forEach(
+        ([hex,key]) => {
+
+            const value = colors[key];
+
+            if (
+                validColor(value) &&
+                value.toLowerCase() !==
+                paletteDefaults[key]
+            ) {
+
+                root.style.setProperty(
+                    "--accent-" + hex,
+                    `color-mix(in srgb, ${value} 80%, white)`
+                );
+
+            } else {
+
+                root.style.removeProperty(
+                    "--accent-" + hex
+                );
+
+            }
+
+        }
+    );
+
+    /* התאמת עיגול המבצע לצבעים */
+
+    const badge = document.querySelector(
+        ".sale-badge"
+    );
+
+    if (badge) {
+
+        badge.style.background = `
+            radial-gradient(
+                circle at 25% 20%,
+                var(--accent-b95070,#b95070),
+                var(--wine) 55%,
+                var(--wine-dark) 100%
+            )
+        `;
+
+        badge.style.borderColor = "var(--gold)";
+
+        badge.style.outlineColor = "var(--gold)";
+
+    }
+
+}
+
+/* עדכון כיתובים באתר */
+
+function setText(selector,value) {
+
+    document.querySelectorAll(selector)
+        .forEach(element => {
+
+            element.textContent = value;
+
+        });
+
+}
+
+/* עדכון תמונות */
+
+function updateImage(id,value) {
+
+    const element = document.getElementById(id);
+
+    const source = safeImage(value);
+
+    if (element && source) {
+
+        element.src = source;
+
+    }
+
+}
+
+/* התאמת קטגוריות למערכת הניהול */
+
+function normalizeCategory(category,index) {
+
+    const id = String(
+        category.id || "category-" + index
+    );
+
+    return {
+
+        id: id,
+
+        name: String(
+            category.name ||
+            category.title ||
+            "מוצרים"
+        ),
+
+        active: category.active !== false,
+
+        sort: Number(
+            category.sort ?? index + 1
+        )
+
+    };
+
+}
+
+/* קבלת הגדרות ממערכת הניהול */
+
+function applySettings(data) {
+
+    if (!data) return;
+
+    Object.keys(storeSettings).forEach(key => {
+
+        if (typeof data[key] === "string") {
+
+            storeSettings[key] = data[key];
+
+        }
+
+    });
+
+    /* הפעלה וכיבוי לשוניות */
+
+    storeSettings.showTabs =
+        data.tabsEnabled === true ||
+        (
+            data.tabsEnabled === undefined &&
+            data.showTabs === true
+        );
+
+    /* רשימת לשוניות */
+
+    const categoryList =
+        Array.isArray(data.tabs)
+            ? data.tabs
+            : Array.isArray(data.categories)
+                ? data.categories
+                : null;
+
+    if (categoryList) {
+
+        storeSettings.categories =
+            categoryList.map(normalizeCategory);
+
+    }
+
+    /* צבעים */
+
+    storeSettings.colors =
+        data.palette ||
+        data.colors ||
+        {};
+
+    applyColors(storeSettings.colors);
+
+    /* שם האתר */
+
+    document.title =
+        storeSettings.storeName +
+        " | איפור וטיפוח";
+
+    setText(
+        ".logo,.footer-brand",
+        storeSettings.storeName
+    );
+
+    /* סלוגן וכותרות */
+
+    setText(
+        "#headline",
+        storeSettings.headline
+    );
+
+    setText(
+        "#subtitle",
+        storeSettings.subtitle
+    );
+
+    setText(
+        "#productsTitle",
+        storeSettings.productsTitle
+    );
+
+    /* עיגול המבצע */
+
+    setText(
+        "#badgeTitle",
+        storeSettings.badgeTitle
+    );
+
+    setText(
+        "#badgePrice",
+        storeSettings.badgePrice
+    );
+
+    setText(
+        "#badgeSubtitle",
+        storeSettings.badgeSubtitle
+    );
+
+    /* טופס ההזמנה */
+
+    setText(
+        "#orderButton",
+        storeSettings.orderButton
+    );
+
+    setText(
+        "#orderNote",
+        storeSettings.orderNote
+    );
+
+    /* תמונות האתר */
+
+    updateImage(
+        "guideImage",
+        storeSettings.guideImage
+    );
+
+    updateImage(
+        "heroImage",
+        storeSettings.heroImage
+    );
+
+    /* תמונת הרקע */
+
+    const background = safeImage(
+        storeSettings.backgroundImage
+    );
+
+    if (background) {
+
+        document.body.style.backgroundImage = `
+            url(${JSON.stringify(background)}),
+            radial-gradient(
+                ellipse at 5% 40%,
+                var(--powder),
+                transparent 48%
+            ),
+            radial-gradient(
+                ellipse at 95% 10%,
+                var(--rose),
+                transparent 48%
+            ),
+            linear-gradient(
+                135deg,
+                var(--pink),
+                var(--cream),
+                var(--powder)
+            )
+        `;
+
+    }
+
+    /* עדכון פרטי איסוף */
+
+    setText(
+        "[data-pickup]",
+        storeSettings.pickup
+    );
+
+    /* עדכון מספר טלפון */
+
+    document.querySelectorAll(
+        "[data-store-phone]"
+    ).forEach(element => {
+
+        element.href =
+            "tel:" +
+            storeSettings.phone.replace(
+                /[^0-9+]/g,
+                ""
+            );
+
+        element.textContent =
+            "☎ להזמנות: " +
+            storeSettings.phone;
+
+    });
+
+    /* עדכון כתובת מייל */
+
+    document.querySelectorAll(
+        "[data-store-email]"
+    ).forEach(element => {
+
+        element.href =
+            "mailto:" +
+            storeSettings.email;
+
+        element.textContent =
+            "✉ " +
+            storeSettings.email;
+
+    });
+
+}
+
+/* טעינת מוצר ממסד הנתונים */
+
+function normalizeProduct(documentSnapshot) {
+
+    const data = documentSnapshot.data();
+
+    const shade = String(
+        data.shade ?? ""
+    );
+
+    const price = Number(data.price);
+
+    const oldPrice = Number(
+        data.oldPrice || 0
+    );
+
+    const category = String(
+        data.category ||
+        (
+            originalShades.includes(shade)
+                ? "main"
+                : "additional"
+        )
+    );
+
+    return {
+
+        id: documentSnapshot.id,
+
+        name: String(
+            data.name || "מוצר"
+        ),
+
+        shade: shade,
+
+        price: price,
+
+        oldPrice: oldPrice,
+
+        image: safeImage(
+            data.image ||
+            (
+                shade
+                    ? shade + ".jpg"
+                    : ""
+            )
+        ),
+
+        sort: Number(
+            data.sort || 0
+        ),
+
+        description: String(
+            data.description || ""
+        ),
+
+        active: data.active !== false,
+
+        category: category
+
+    };
+
+}
+
+/* טעינת האתר ממערכת הניהול */
+
+async function loadStore() {
+
+    const productGrid =
+        document.getElementById("products");
+
+    try {
+
+        const [
+            settingsSnapshot,
+            productsSnapshot
+        ] = await Promise.all([
+
+            getDoc(
+                doc(
+                    db,
+                    "settings",
+                    "site"
+                )
+            ),
+
+            getDocs(
+                collection(
+                    db,
+                    "products"
+                )
+            )
+
+        ]);
+
+        /* עדכון הגדרות האתר */
+
+        if (settingsSnapshot.exists()) {
+
+            applySettings(
+                settingsSnapshot.data()
+            );
+
+        }
+
+        /* טעינת המוצרים */
+
+        const loadedProducts =
+            productsSnapshot.docs
+                .map(normalizeProduct)
+                .filter(product =>
+
+                    Number.isFinite(product.price) &&
+
+                    product.price >= 0
+
+                )
+                .sort((a,b) =>
+                    a.sort - b.sort
+                );
+
+        /* החלפת רשימת המוצרים */
+
+        products = loadedProducts;
+
+        /* עדכון מוצרים שכבר נוספו לסל */
+
+        Object.keys(cart).forEach(id => {
+
+            const updatedProduct =
+                products.find(product =>
+
+                    String(product.id) ===
+                    String(id)
+
+                );
+
+            if (
+                !updatedProduct ||
+                updatedProduct.active === false
+            ) {
+
+                delete cart[id];
+
+            } else {
+
+                cart[id].product = {
+                    ...updatedProduct
+                };
+
+            }
+
+        });
+
+        /* רענון תצוגת האתר */
+
+        renderProducts();
+
+        renderCart();
+
+        console.log(
+            "BLUSH BEAUTY: Store loaded successfully"
+        );
+
+    } catch (error) {
+
+        console.error(
+            "Firebase store load failed:",
+            error
+        );
+
+        products = [];
+
+        Object.keys(cart).forEach(id => {
+
+            delete cart[id];
+
+        });
+
+        renderProducts();
+
+        renderCart();
+
+        productGrid.replaceChildren();
+
+        const message =
+            document.createElement("p");
+
+        message.textContent =
+            "לא ניתן לטעון את המוצרים כרגע. נסי לרענן את הדף.";
+
+        message.style.gridColumn = "1 / -1";
+
+        message.style.textAlign = "center";
+
+        message.style.color = "var(--wine)";
+
+        message.style.padding = "25px";
+
+        productGrid.appendChild(message);
+
+    }
+
+}
+
+/* מניעת הזמנה לפני סיום טעינת המוצרים */
+
+products = [];
+
+renderProducts();
+
+renderCart();
+
+/* הפעלת החנות */
+
+loadStore();
+
+</script>
+
+</body>
+</html>
