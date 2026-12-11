@@ -1,0 +1,3447 @@
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLUSH BEAUTY | ניהול האתר</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Assistant,Arial,sans-serif;
+    background: linear-gradient(135deg,#fff8f3,#f4d7dc);
+    color: #663c45;
+    min-height: 100vh;
+}
+
+header {
+    background: linear-gradient(135deg,#861c3d,#a94060);
+    color: white;
+    text-align: center;
+    padding: 25px;
+    border-bottom: 3px solid #d7aa68;
+}
+
+.logo {
+    font-family: "Cormorant Garamond",serif;
+    font-size: 44px;
+    letter-spacing: 5px;
+}
+
+header p {
+    margin: 5px;
+    font-size: 20px;
+}
+
+main {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+/* חלוניות מערכת הניהול */
+
+.panel {
+    background: #fffaf7;
+    border: 1px solid #d7aa68;
+    border-radius: 22px;
+    padding: 28px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 30px #861c3d12;
+}
+
+#loginPanel {
+    max-width: 450px;
+    margin: 40px auto;
+}
+
+h2,h3 {
+    color: #861c3d;
+}
+
+/* שדות עריכה */
+
+label {
+    display: block;
+    font-size: 17px;
+    font-weight: 700;
+    margin: 12px 0 5px;
+}
+
+input,textarea,select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dfb9be;
+    border-radius: 10px;
+    background: white;
+    font: inherit;
+    font-size: 17px;
+    color: #663c45;
+}
+
+input[type=checkbox] {
+    width: auto;
+}
+
+textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+/* כפתורים */
+
+button {
+    background: linear-gradient(135deg,#a94060,#861c3d);
+    color: white;
+    border: 0;
+    border-radius: 25px;
+    padding: 12px 24px;
+    font: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 5px;
+}
+
+button:hover {
+    filter: brightness(1.08);
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+.secondary {
+    background: #fff8f3;
+    color: #861c3d;
+    border: 1px solid #861c3d;
+}
+
+.danger {
+    background: #a52d40;
+}
+
+.full {
+    width: 100%;
+    margin: 18px 0 0;
+}
+
+/* סרגל פעולות */
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.fields {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px 20px;
+}
+
+/* ניהול מוצרים */
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+    gap: 18px;
+}
+
+.product {
+    background: white;
+    border: 1px solid #ead3a8;
+    border-radius: 18px;
+    padding: 18px;
+}
+
+.product img {
+    width: 100%;
+    height: 140px;
+    object-fit: contain;
+}
+
+/* הודעות מערכת */
+
+.status {
+    padding: 12px;
+    margin: 10px 0;
+    background: #fce8e5;
+    border-radius: 10px;
+    white-space: pre-wrap;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* התאמה לנייד */
+
+@media(max-width:650px) {
+
+    .fields {
+        grid-template-columns: 1fr;
+    }
+
+    .logo {
+        font-size: 30px;
+    }
+
+    main {
+        padding: 12px;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        BLUSH BEAUTY
+    </div>
+
+    <p>מערכת ניהול האתר</p>
+
+</header>
+
+<main>
+
+<!-- מסך כניסת מנהל -->
+
+<section id="loginPanel" class="panel">
+
+    <h2>כניסת מנהל</h2>
+
+    <form id="loginForm">
+
+        <label>כתובת מייל</label>
+
+        <input
+            id="loginEmail"
+            type="email"
+            required
+            autocomplete="username"
+        >
+
+        <label>סיסמה</label>
+
+        <input
+            id="loginPassword"
+            type="password"
+            required
+            autocomplete="current-password"
+        >
+
+        <button class="full" type="submit">
+            כניסה למערכת
+        </button>
+
+    </form>
+
+    <p id="loginStatus" role="status"></p>
+
+</section>
+
+<!-- מערכת הניהול לאחר התחברות -->
+
+<div id="dashboard" hidden>
+
+    <section class="panel toolbar">
+
+        <div>
+
+            <h2>ניהול BLUSH BEAUTY</h2>
+
+            <span id="accountEmail"></span>
+
+        </div>
+
+        <div>
+
+            <button id="logout" class="secondary">
+                יציאה
+            </button>
+
+            <a href="index.html"
+               target="_blank"
+               rel="noopener">
+                מעבר לאתר
+            </a>
+
+        </div>
+
+    </section>
+
+    <div id="status" class="status" role="status">
+        מערכת הניהול מוכנה
+    </div>
+
+    <!-- הגדרות כלליות של האתר -->
+
+    <section class="panel">
+
+        <h2>הגדרות האתר ועריכת מלל</h2>
+
+        <div class="fields">
+
+            <div>
+                <label for="storeName">שם החנות</label>
+                <input id="storeName" type="text">
+            </div>
+
+            <div>
+                <label for="headline">סלוגן ראשי</label>
+                <input id="headline" type="text">
+            </div>
+
+            <div>
+                <label for="subtitle">כותרת משנית</label>
+                <input id="subtitle" type="text">
+            </div>
+
+            <div>
+                <label for="productsTitle">כותרת אזור המוצרים</label>
+                <input id="productsTitle" type="text">
+            </div>
+
+            <div>
+                <label for="badgeTitle">כותרת עיגול המבצע</label>
+                <input id="badgeTitle" type="text">
+            </div>
+
+            <div>
+                <label for="badgePrice">מחיר בעיגול המבצע</label>
+                <input id="badgePrice" type="text">
+            </div>
+
+            <div>
+                <label for="badgeSubtitle">מלל תחתון בעיגול המבצע</label>
+                <input id="badgeSubtitle" type="text">
+            </div>
+
+            <div>
+                <label for="phone">טלפון להזמנות</label>
+                <input id="phone" type="tel">
+            </div>
+
+            <div>
+                <label for="email">מייל לקבלת הזמנות</label>
+                <input id="email" type="email">
+            </div>
+
+            <div>
+                <label for="pickup">פרטי איסוף</label>
+                <input id="pickup" type="text">
+            </div>
+
+            <div>
+                <label for="orderButton">כיתוב כפתור ההזמנה</label>
+                <input id="orderButton" type="text">
+            </div>
+
+            <div>
+                <label for="emailEnding">משפט סיום במייל ההזמנה</label>
+                <textarea id="emailEnding"></textarea>
+            </div>
+
+        </div>
+
+        <label for="orderNote">
+            הערה בתחתית טופס ההזמנה
+        </label>
+
+        <textarea id="orderNote"></textarea>
+
+        <button type="button" id="saveTextSettings">
+            שמירת כיתובים והגדרות
+        </button>
+
+    </section>
+
+    <!-- תמונות האתר -->
+
+    <section class="panel">
+
+        <h2>תמונות ועיצוב האתר</h2>
+
+        <p>
+            ניתן לשנות את כתובות התמונות המוצגות באתר.
+        </p>
+
+        <div class="fields">
+
+            <div>
+
+                <label for="backgroundImage">
+                    תמונת הרקע העליונה
+                </label>
+
+                <input
+                    id="backgroundImage"
+                    type="text"
+                    placeholder="makeup-top-new.png"
+                >
+
+                <img
+                    id="backgroundPreview"
+                    alt="תצוגה מקדימה של הרקע"
+                    style="width:100%;height:150px;object-fit:contain;margin-top:12px"
+                >
+
+            </div>
+
+            <div>
+
+                <label for="heroImage">
+                    תמונת הבקבוק הגדול בצד שמאל
+                </label>
+
+                <input
+                    id="heroImage"
+                    type="text"
+                    placeholder="hero-bottle-wrap.png"
+                >
+
+                <img
+                    id="heroPreview"
+                    alt="תצוגה מקדימה של הבקבוק"
+                    style="width:100%;height:150px;object-fit:contain;margin-top:12px"
+                >
+
+            </div>
+
+            <div>
+
+                <label for="guideImage">
+                    תמונת איך מזמינים
+                </label>
+
+                <input
+                    id="guideImage"
+                    type="text"
+                    placeholder="order-guide-long.png"
+                >
+
+                <img
+                    id="guidePreview"
+                    alt="תצוגה מקדימה של הוראות ההזמנה"
+                    style="width:100%;height:180px;object-fit:contain;margin-top:12px"
+                >
+
+            </div>
+
+        </div>
+
+        <button type="button" id="saveImages">
+            שמירת תמונות האתר
+        </button>
+
+    </section>
+
+    <!-- ניהול פלטת הצבעים -->
+
+    <section class="panel">
+
+        <h2>שינוי צבעי האתר</h2>
+
+        <p>
+            לחצי על ריבוע הצבע הרצוי ובחרי גוון חדש.
+            השינויים יופיעו באתר לאחר השמירה ורענון הדף.
+        </p>
+
+        <div
+            id="paletteFields"
+            style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px"
+        >
+
+            <div>
+
+                <label for="color-cream">
+                    שמנת – רקע בהיר
+                </label>
+
+                <input
+                    type="color"
+                    id="color-cream"
+                    value="#fff8f3"
+                    style="height:48px;padding:4px;cursor:pointer"
+                >
+
+            </div>
+
+            <div>
+
+                <label for="color-pink">
+                    ורוד בהיר
+                </label>
+
+                <input
+                    type="color"
+                    id="color-pink"
+                    value="#fce8e5"
+                    style="height:48px;padding:4px;cursor:pointer"
+                >
+
+            </div>
+
+            <div>
+
+                <label for="color-powder">
+                    ורוד פודרה
+                </label>
+
+                <input
+                    type="color"
+                    id="color-powder"
+                    value="#f4d7dc"
+                    style="height:48px;padding:4px;cursor:pointer"
+                >
+
+            </div>
+
+            <div>
+
+                <label for="color-rose">
+                    ורוד עמוק
+                </label>
+
+                <input
+                    type="color"
+                    id="color-rose"
+                    value="#edc5cf"
+                    style="height:48px;padding:4px;cursor:pointer"
+                >
+
+            </div>
+
+            <div>
+
+                <label for="color-wine">
+                    צבע ראשי – בורדו
+                </label>
+
+                <input
+                    type="color"
+                    id="color-wine"
+                    value="#861c3d"
+                    style="height:48px;padding:4px;cursor:pointer"
+                >
+
+            </div>
+
+            <div>
+
+                <label for="color-wine-dark">
+                    בורדו כהה
+                </label>
+
+                <input
+                    type="color"
+                    id="color-wine-dark"
+                    value="#68152f"
+                    style="height:48px;padding:4px;cursor:pointer"
+                >
+
+            </div>
+
+            <div>
+
+                <label for="color-gold">
+                    זהב – מסגרות ועיטורים
+                </label>
+
+                <input
+                    type="color"
+                    id="color-gold"
+                    value="#d7aa68"
+                    style="height:48px;padding:4px;cursor:pointer"
+                >
+
+            </div>
+
+            <div>
+
+                <label for="color-gold-light">
+                    זהב בהיר
+                </label>
+
+                <input
+                    type="color"
+                    id="color-gold-light"
+                    value="#ead3a8"
+                    style="height:48px;padding:4px;cursor:pointer"
+                >
+
+            </div>
+
+            <div>
+
+                <label for="color-text">
+                    צבע הטקסט
+                </label>
+
+                <input
+                    type="color"
+                    id="color-text"
+                    value="#663c45"
+                    style="height:48px;padding:4px;cursor:pointer"
+                >
+
+            </div>
+
+            <div>
+
+                <label for="color-muted">
+                    צבע טקסט משני
+                </label>
+
+                <input
+                    type="color"
+                    id="color-muted"
+                    value="#99747b"
+                    style="height:48px;padding:4px;cursor:pointer"
+                >
+
+            </div>
+
+        </div>
+
+        <!-- תצוגה מקדימה של הצבעים -->
+
+        <h3>תצוגה מקדימה</h3>
+
+        <div
+            id="palettePreview"
+            style="background:linear-gradient(135deg,#fce8e5,#fff8f3,#f4d7dc);border:1px solid #d7aa68;border-radius:20px;padding:25px;text-align:center;margin:15px 0"
+        >
+
+            <div
+                id="previewBrand"
+                style="font-family:'Cormorant Garamond',serif;font-size:38px;color:#861c3d"
+            >
+                BLUSH BEAUTY
+            </div>
+
+            <h3 id="previewHeadline">
+                מראה מושלם במחיר מפתיע!
+            </h3>
+
+            <div
+                id="previewCard"
+                style="background:#fff8f3;border:1px solid #d7aa68;border-radius:15px;padding:20px;max-width:230px;margin:15px auto"
+            >
+
+                <p id="previewText">
+                    מייקאפ REVLON
+                </p>
+
+                <strong
+                    id="previewPrice"
+                    style="font-size:28px;color:#861c3d"
+                >
+                    39 ₪
+                </strong>
+
+                <br>
+
+                <button
+                    id="previewButton"
+                    type="button"
+                    style="pointer-events:none"
+                >
+                    הוספה לסל
+                </button>
+
+            </div>
+
+        </div>
+
+        <button type="button" id="savePalette">
+            שמירת צבעי האתר
+        </button>
+
+        <button
+            type="button"
+            id="resetPalette"
+            class="secondary"
+        >
+            החזרת הצבעים המקוריים
+        </button>
+
+    </section>
+
+    <!-- ניהול לשוניות -->
+
+    <section class="panel">
+
+        <h2>ניהול לשוניות וקטגוריות</h2>
+
+        <p>
+            ניתן להכין קטגוריות מראש ולהפעיל את הלשוניות
+            באתר רק כאשר תרצי בכך.
+        </p>
+
+        <div
+            style="background:#fce8e5;border:1px solid #dfb9be;border-radius:14px;padding:18px;margin-bottom:20px"
+        >
+
+            <label
+                style="display:flex;align-items:center;gap:10px;margin:0;cursor:pointer"
+            >
+
+                <input
+                    type="checkbox"
+                    id="tabsEnabled"
+                    style="width:20px;height:20px"
+                >
+
+                הצגת לשוניות באתר הלקוחות
+
+            </label>
+
+            <p style="font-size:15px;margin-bottom:0">
+
+                כאשר האפשרות אינה מסומנת, האתר יוצג
+                במבנה הרגיל, ללא לשוניות.
+
+            </p>
+
+        </div>
+
+        <h3>הלשוניות הקיימות</h3>
+
+        <div id="tabsList"></div>
+
+        <!-- הוספת לשונית חדשה -->
+
+        <div
+            style="border:1px dashed #d7aa68;border-radius:15px;padding:18px;margin-top:20px"
+        >
+
+            <h3>הוספת לשונית חדשה</h3>
+
+            <div class="fields">
+
+                <div>
+
+                    <label for="newTabName">
+                        שם הלשונית
+                    </label>
+
+                    <input
+                        id="newTabName"
+                        type="text"
+                        placeholder="לדוגמה: מוצרי טיפוח"
+                    >
+
+                </div>
+
+                <div>
+
+                    <label for="newTabSort">
+                        סדר הצגה
+                    </label>
+
+                    <input
+                        id="newTabSort"
+                        type="number"
+                        min="0"
+                        step="1"
+                        value="3"
+                    >
+
+                </div>
+
+            </div>
+
+            <label
+                style="display:flex;align-items:center;gap:8px"
+            >
+
+                <input
+                    id="newTabActive"
+                    type="checkbox"
+                    checked
+                >
+
+                לשונית פעילה
+
+            </label>
+
+            <button type="button" id="addTab">
+                + הוספת לשונית
+            </button>
+
+        </div>
+
+        <button type="button" id="saveTabs">
+            שמירת הגדרות הלשוניות
+        </button>
+
+    </section>
+
+    <!-- ניהול מוצרים -->
+
+    <section class="panel">
+
+        <div class="toolbar">
+
+            <h2>ניהול המוצרים באתר</h2>
+
+            <button
+                type="button"
+                id="refreshProducts"
+                class="secondary"
+            >
+                רענון רשימת המוצרים
+            </button>
+
+        </div>
+
+        <p>
+            ניתן לערוך כל מוצר בנפרד, לשנות מחיר,
+            תמונה, גוון וסדר הופעה באתר.
+        </p>
+
+        <p>
+            להסתרת מוצר באופן זמני, הסירי את הסימון
+            מוצר פעיל ולחצי על שמירה.
+        </p>
+
+        <div id="productsList" class="products">
+
+            <p>טוען את רשימת המוצרים...</p>
+
+        </div>
+
+    </section>
+
+    <!-- הוספת מוצר חדש -->
+
+    <section class="panel">
+
+        <h2>הוספת מוצר חדש</h2>
+
+        <form id="addProductForm">
+
+            <div class="fields">
+
+                <div>
+
+                    <label for="newProductName">
+                        שם המוצר
+                    </label>
+
+                    <input
+                        id="newProductName"
+                        type="text"
+                        placeholder="לדוגמה: מייקאפ REVLON"
+                        required
+                    >
+
+                </div>
+
+                <div>
+
+                    <label for="newProductShade">
+                        מספר גוון (לא חובה)
+                    </label>
+
+                    <input
+                        id="newProductShade"
+                        type="text"
+                        placeholder="לדוגמה: 300"
+                    >
+
+                </div>
+
+                <div>
+
+                    <label for="newProductOldPrice">
+                        מחיר מקורי לפני הנחה
+                    </label>
+
+                    <input
+                        id="newProductOldPrice"
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        placeholder="45"
+                    >
+
+                </div>
+
+                <div>
+
+                    <label for="newProductPrice">
+                        מחיר מכירה בשקלים
+                    </label>
+
+                    <input
+                        id="newProductPrice"
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        placeholder="39"
+                        required
+                    >
+
+                </div>
+
+                <div>
+
+                    <label for="newProductCategory">
+                        קטגוריה / לשונית
+                    </label>
+
+                    <select id="newProductCategory">
+
+                        <option value="main">
+                            מייקאפ REVLON
+                        </option>
+
+                        <option value="additional" selected>
+                            מוצרים נוספים
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div>
+
+                    <label for="newProductSort">
+                        סדר הופעה באתר
+                    </label>
+
+                    <input
+                        id="newProductSort"
+                        type="number"
+                        min="0"
+                        step="1"
+                        value="8"
+                    >
+
+                </div>
+
+            </div>
+
+            <!-- בחירת תמונה -->
+
+            <div
+                style="background:#fff8f3;border:1px dashed #d7aa68;border-radius:18px;padding:20px;margin-top:22px"
+            >
+
+                <h3>תמונת המוצר</h3>
+
+                <label for="newProductImage">
+                    כתובת תמונה קיימת
+                </label>
+
+                <input
+                    id="newProductImage"
+                    type="text"
+                    placeholder="כתובת התמונה או שם קובץ"
+                >
+
+                <p style="text-align:center;font-weight:bold">
+                    או
+                </p>
+
+                <label for="newProductFile">
+                    העלאת תמונה ישירות מהמחשב
+                </label>
+
+                <input
+                    id="newProductFile"
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                >
+
+                <p style="font-size:14px">
+
+                    ניתן לבחור תמונה מהמחשב.
+                    התמונה תוקטן אוטומטית לפני השמירה
+                    כדי לשמור על טעינה מהירה של האתר.
+
+                </p>
+
+                <div
+                    style="background:white;border:1px solid #ead3a8;border-radius:15px;padding:15px;text-align:center;margin-top:15px"
+                >
+
+                    <p
+                        id="newProductImageMessage"
+                        style="color:#99747b"
+                    >
+                        טרם נבחרה תמונה
+                    </p>
+
+                    <img
+                        id="newProductPreview"
+                        alt="תצוגה מקדימה של המוצר"
+                        style="width:100%;max-width:220px;height:200px;object-fit:contain"
+                        hidden
+                    >
+
+                    <div>
+
+                        <button
+                            id="clearNewProductImage"
+                            type="button"
+                            class="secondary"
+                        >
+                            הסרת תמונה
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- תיאור המוצר -->
+
+            <label for="newProductDescription">
+                תיאור המוצר (לא חובה)
+            </label>
+
+            <textarea
+                id="newProductDescription"
+                placeholder="כאן ניתן להוסיף מידע קצר על המוצר"
+            ></textarea>
+
+            <!-- הפעלה והסתרה -->
+
+            <label
+                style="display:flex;align-items:center;gap:10px;margin-top:20px"
+            >
+
+                <input
+                    id="newProductActive"
+                    type="checkbox"
+                    checked
+                    style="width:20px;height:20px"
+                >
+
+                מוצר פעיל – מוצג באתר הלקוחות
+
+            </label>
+
+            <button
+                type="submit"
+                id="saveNewProduct"
+                class="full"
+            >
+                + הוספת המוצר לאתר
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- תבנית לעריכת מוצר קיים -->
+
+    <template id="productTemplate">
+
+        <article class="product">
+
+            <img
+                data-field="preview"
+                alt="תמונת המוצר"
+            >
+
+            <label>שם המוצר</label>
+
+            <input
+                data-field="name"
+                type="text"
+                required
+            >
+
+            <label>מספר גוון</label>
+
+            <input
+                data-field="shade"
+                type="text"
+            >
+
+            <label>מחיר מקורי</label>
+
+            <input
+                data-field="oldPrice"
+                type="number"
+                min="0"
+                step="0.01"
+            >
+
+            <label>מחיר מכירה</label>
+
+            <input
+                data-field="price"
+                type="number"
+                min="0"
+                step="0.01"
+                required
+            >
+
+            <label>כתובת תמונה</label>
+
+            <input
+                data-field="image"
+                type="text"
+            >
+
+            <label>החלפת תמונה מהמחשב</label>
+
+            <input
+                data-field="file"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+            >
+
+            <p
+                data-field="imageStatus"
+                style="font-size:13px;color:#99747b"
+            ></p>
+
+            <label>סדר הופעה באתר</label>
+
+            <input
+                data-field="sort"
+                type="number"
+                min="0"
+                step="1"
+            >
+
+            <label>קטגוריה / לשונית</label>
+
+            <select data-field="category"></select>
+
+            <label>תיאור המוצר</label>
+
+            <textarea data-field="description"></textarea>
+
+            <label
+                style="display:flex;align-items:center;gap:8px"
+            >
+
+                <input
+                    data-field="active"
+                    type="checkbox"
+                >
+
+                מוצר פעיל באתר
+
+            </label>
+
+            <div
+                style="display:flex;flex-wrap:wrap;justify-content:center;margin-top:15px"
+            >
+
+                <button
+                    type="button"
+                    data-action="save"
+                >
+                    שמירת שינויים
+                </button>
+
+                <button
+                    type="button"
+                    data-action="delete"
+                    class="danger"
+                >
+                    מחיקת מוצר
+                </button>
+
+            </div>
+
+            <p
+                data-field="status"
+                role="status"
+                style="font-size:14px;text-align:center"
+            ></p>
+
+        </article>
+
+    </template>
+
+    <!-- שחזור מוצרים מקוריים -->
+
+    <section class="panel">
+
+        <h2>הגוונים המקוריים של החנות</h2>
+
+        <p>
+            אפשרות זו מיועדת להשלמת גוונים מקוריים
+            שחסרים ברשימת המוצרים.
+            מוצרים קיימים לא יוחלפו ולא יימחקו.
+        </p>
+
+        <button
+            type="button"
+            id="seedProducts"
+            class="secondary"
+        >
+            ייבוא 7 הגוונים המקוריים
+        </button>
+
+    </section>
+
+    <p
+        style="text-align:center;color:#99747b;font-size:14px"
+    >
+
+        BLUSH BEAUTY | מערכת ניהול האתר
+
+    </p>
+
+</div>
+
+</main>
+
+<script type="module">
+
+/* ייבוא ספריות Firebase */
+
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+    getAuth,
+    signInWithEmailAndPassword,
+    signOut,
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+    getFirestore,
+    collection,
+    doc,
+    getDoc,
+    getDocs,
+    setDoc,
+    addDoc,
+    deleteDoc
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+/* חיבור לפרויקט הקיים */
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCf2OPjdixM62ubY5TZwmHb6IDLWHD7tZQ",
+    authDomain: "blush-beauty-f841a.firebaseapp.com",
+    projectId: "blush-beauty-f841a",
+    storageBucket: "blush-beauty-f841a.firebasestorage.app",
+    messagingSenderId: "102202002855",
+    appId: "1:102202002855:web:a817892c609e97a496fa82"
+};
+
+const app = initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+
+const db = getFirestore(app);
+
+/* הרשאת מנהל */
+
+const ADMIN_UID =
+    "d7cwrEaPeLR6OfWROyrbYDvLAqU2";
+
+/* קיצורי דרך */
+
+const $ = id => document.getElementById(id);
+
+const settingsRef = doc(
+    db,
+    "settings",
+    "site"
+);
+
+const productsRef = collection(
+    db,
+    "products"
+);
+
+/* הגוונים המקוריים */
+
+const originalShades = [
+    "110",
+    "150",
+    "180",
+    "200",
+    "220",
+    "240",
+    "250"
+];
+
+/* הגדרות ברירת המחדל */
+
+const defaultSettings = {
+
+    storeName: "BLUSH BEAUTY",
+
+    headline: "מראה מושלם במחיר מפתיע!",
+
+    subtitle: "REVLON COLORSTAY",
+
+    productsTitle: "בחרי את הגוון שלך",
+
+    badgeTitle: "מחיר מיוחד",
+
+    badgePrice: "39 ₪",
+
+    badgeSubtitle: "לזמן מוגבל!",
+
+    phone: "053-3190439",
+
+    email: "rw46011@gmail.com",
+
+    pickup: "איסוף ממרכז בני ברק בתיאום מראש",
+
+    backgroundImage: "makeup-top-new.png",
+
+    heroImage: "hero-bottle-wrap.png",
+
+    guideImage: "order-guide-long.png",
+
+    orderButton: "הזמנה לשליחה במייל",
+
+    orderNote: "אין תשלום באתר. לחיצה על הכפתור תפתח הודעה בגימייל עם פרטי ההזמנה. יש לשלוח אותה כדי להעביר את הבקשה.",
+
+    emailEnding: "ניצור איתך קשר בהקדם לתיאום קבלת ההזמנה."
+
+};
+
+/* צבעי ברירת המחדל */
+
+const paletteDefaults = {
+
+    cream: "#fff8f3",
+
+    pink: "#fce8e5",
+
+    powder: "#f4d7dc",
+
+    rose: "#edc5cf",
+
+    wine: "#861c3d",
+
+    "wine-dark": "#68152f",
+
+    gold: "#d7aa68",
+
+    "gold-light": "#ead3a8",
+
+    text: "#663c45",
+
+    muted: "#99747b"
+
+};
+
+/* לשוניות ברירת המחדל */
+
+const defaultTabs = [
+
+    {
+        id: "main",
+        name: "מייקאפ REVLON",
+        active: true,
+        sort: 1
+    },
+
+    {
+        id: "additional",
+        name: "מוצרים נוספים",
+        active: true,
+        sort: 2
+    }
+
+];
+
+let tabs = defaultTabs.map(
+    tab => ({...tab})
+);
+
+let currentSettings = {
+    ...defaultSettings
+};
+
+let currentProducts = [];
+
+let settingsLoaded = false;
+
+/* הצגת הודעות מערכת */
+
+function showStatus(message,isError = false) {
+
+    const status = $("status");
+
+    status.textContent = message;
+
+    status.style.background =
+        isError ? "#ffe3e3" : "#e8f4e9";
+
+    status.style.color =
+        isError ? "#a52d40" : "#28633b";
+
+    status.style.border =
+        isError
+            ? "1px solid #dca0a0"
+            : "1px solid #b4d5b7";
+
+}
+
+/* בדיקת הרשאת מנהל */
+
+function requireAdmin() {
+
+    if (
+        !auth.currentUser ||
+        auth.currentUser.uid !== ADMIN_UID
+    ) {
+
+        throw new Error(
+            "אין הרשאה לבצע פעולה זו."
+        );
+
+    }
+
+}
+
+/* בדיקה שההגדרות נטענו */
+
+function requireSettings() {
+
+    requireAdmin();
+
+    if (!settingsLoaded) {
+
+        throw new Error(
+            "הגדרות האתר טרם נטענו. יש לרענן את הדף."
+        );
+
+    }
+
+}
+
+/* בדיקת תקינות כתובת תמונה */
+
+function safeImage(value) {
+
+    const source = String(
+        value || ""
+    ).trim();
+
+    if (!source) return "";
+
+    if (
+        /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/i.test(source)
+    ) {
+
+        return source;
+
+    }
+
+    try {
+
+        const url = new URL(
+            source,
+            window.location.href
+        );
+
+        if (
+            url.protocol === "https:" ||
+            url.protocol === "http:"
+        ) {
+
+            return url.href;
+
+        }
+
+    } catch (error) {
+
+        console.warn(
+            "Invalid image URL",
+            error
+        );
+
+    }
+
+    return "";
+
+}
+
+/* בדיקת צבע */
+
+function validColor(value) {
+
+    return typeof value === "string" &&
+        /^#[0-9a-f]{6}$/i.test(value);
+
+}
+
+/* התחברות למערכת */
+
+$("loginForm").addEventListener(
+    "submit",
+    async event => {
+
+        event.preventDefault();
+
+        const email =
+            $("loginEmail").value.trim();
+
+        const password =
+            $("loginPassword").value;
+
+        const button =
+            $("loginForm").querySelector(
+                'button[type="submit"]'
+            );
+
+        button.disabled = true;
+
+        $("loginStatus").textContent =
+            "מתחבר למערכת...";
+
+        try {
+
+            const result =
+                await signInWithEmailAndPassword(
+                    auth,
+                    email,
+                    password
+                );
+
+            if (
+                result.user.uid !== ADMIN_UID
+            ) {
+
+                await signOut(auth);
+
+                $("loginStatus").textContent =
+                    "אין למשתמש זה הרשאת מנהל.";
+
+                return;
+
+            }
+
+            $("loginPassword").value = "";
+
+            $("loginStatus").textContent = "";
+
+        } catch (error) {
+
+            console.error(error);
+
+            const messages = {
+
+                "auth/invalid-credential":
+                    "כתובת המייל או הסיסמה אינן נכונות.",
+
+                "auth/wrong-password":
+                    "הסיסמה אינה נכונה.",
+
+                "auth/user-not-found":
+                    "המשתמש לא נמצא.",
+
+                "auth/network-request-failed":
+                    "לא ניתן להתחבר. יש לבדוק את החיבור לאינטרנט.",
+
+                "auth/too-many-requests":
+                    "בוצעו ניסיונות התחברות רבים. נסי שוב מאוחר יותר."
+
+            };
+
+            $("loginStatus").textContent =
+                messages[error.code] ||
+                "ההתחברות נכשלה. נסי שוב.";
+
+        } finally {
+
+            button.disabled = false;
+
+        }
+
+    }
+);
+
+/* יציאה ממערכת הניהול */
+
+$("logout").addEventListener(
+    "click",
+    async () => {
+
+        try {
+
+            await signOut(auth);
+
+        } catch (error) {
+
+            showStatus(
+                "לא ניתן להתנתק כרגע.",
+                true
+            );
+
+        }
+
+    }
+);
+
+/* התאמת קטגוריות קיימות */
+
+function normalizeTab(tab,index) {
+
+    return {
+
+        id: String(
+            tab.id || "category-" + index
+        ),
+
+        name: String(
+            tab.name ||
+            tab.title ||
+            "מוצרים"
+        ),
+
+        active: tab.active !== false,
+
+        sort: Number(
+            tab.sort ?? index + 1
+        )
+
+    };
+
+}
+
+/* קטגוריה של מוצר */
+
+function categoryOf(product) {
+
+    return String(
+
+        product.category ||
+
+        (
+            originalShades.includes(
+                String(product.shade)
+            )
+                ? "main"
+                : "additional"
+        )
+
+    );
+
+}
+
+/* טעינת הגדרות קיימות */
+
+async function loadSettings() {
+
+    requireAdmin();
+
+    settingsLoaded = false;
+
+    const snapshot =
+        await getDoc(settingsRef);
+
+    const data = snapshot.exists()
+        ? snapshot.data()
+        : {};
+
+    currentSettings = {
+
+        ...defaultSettings,
+
+        ...data
+
+    };
+
+    /* מילוי שדות המלל והתמונות */
+
+    Object.keys(defaultSettings).forEach(
+        key => {
+
+            if ($(key)) {
+
+                $(key).value =
+                    currentSettings[key] ??
+                    defaultSettings[key];
+
+            }
+
+        }
+    );
+
+    /* מילוי הצבעים */
+
+    const savedPalette =
+        data.palette ||
+        data.colors ||
+        {};
+
+    Object.entries(paletteDefaults).forEach(
+        ([key,value]) => {
+
+            $("color-" + key).value =
+                validColor(savedPalette[key])
+                    ? savedPalette[key]
+                    : value;
+
+        }
+    );
+
+    /* טעינת הלשוניות */
+
+    const savedTabs =
+        Array.isArray(data.tabs)
+            ? data.tabs
+            : Array.isArray(data.categories)
+                ? data.categories
+                : defaultTabs;
+
+    tabs = savedTabs.map(normalizeTab);
+
+    /* שמירה על קטגוריות הבסיס */
+
+    defaultTabs.forEach(defaultTab => {
+
+        if (
+            !tabs.some(
+                tab => tab.id === defaultTab.id
+            )
+        ) {
+
+            tabs.push({...defaultTab});
+
+        }
+
+    });
+
+    $("tabsEnabled").checked =
+        data.tabsEnabled === true ||
+        (
+            data.tabsEnabled === undefined &&
+            data.showTabs === true
+        );
+
+    updateImagePreviews();
+
+    updatePalettePreview();
+
+    renderTabs();
+
+    settingsLoaded = true;
+
+}
+
+/* שמירת הגדרות ללא מחיקת מידע קיים */
+
+async function saveSettingsPatch(patch) {
+
+    requireSettings();
+
+    await setDoc(
+        settingsRef,
+        patch,
+        {merge:true}
+    );
+
+    currentSettings = {
+
+        ...currentSettings,
+
+        ...patch
+
+    };
+
+}
+
+/* טעינת המערכת לאחר התחברות */
+
+async function initializeDashboard() {
+
+    requireAdmin();
+
+    showStatus(
+        "טוען את הגדרות האתר והמוצרים..."
+    );
+
+    try {
+
+        await loadSettings();
+
+        await loadProducts();
+
+        showStatus(
+            "מערכת הניהול מוכנה לשימוש."
+        );
+
+    } catch (error) {
+
+        console.error(error);
+
+        showStatus(
+
+            "טעינת הנתונים נכשלה: " +
+            error.message,
+
+            true
+
+        );
+
+    }
+
+}
+
+/* מעקב אחר מצב ההתחברות */
+
+function startAuthObserver() {
+
+    onAuthStateChanged(
+        auth,
+        async user => {
+
+            if (!user) {
+
+                settingsLoaded = false;
+
+                $("dashboard").hidden = true;
+
+                $("loginPanel").hidden = false;
+
+                return;
+
+            }
+
+            if (user.uid !== ADMIN_UID) {
+
+                await signOut(auth);
+
+                $("loginStatus").textContent =
+                    "אין הרשאת מנהל למשתמש זה.";
+
+                return;
+
+            }
+
+            $("loginPanel").hidden = true;
+
+            $("dashboard").hidden = false;
+
+            $("accountEmail").textContent =
+                user.email || "";
+
+            await initializeDashboard();
+
+        }
+    );
+
+}
+
+
+/* ביצוע פעולות ושגיאות */
+
+async function runTask(button,task,message) {
+
+    button.disabled = true;
+
+    try {
+
+        requireAdmin();
+
+        await task();
+
+        showStatus(message);
+
+    } catch (error) {
+
+        console.error(error);
+
+        showStatus(
+            "הפעולה נכשלה: " + error.message,
+            true
+        );
+
+    } finally {
+
+        button.disabled = false;
+
+    }
+
+}
+
+/* שמירת מלל האתר */
+
+$("saveTextSettings").addEventListener(
+    "click",
+    event => {
+
+        runTask(
+            event.currentTarget,
+            async () => {
+
+                const patch = {};
+
+                Object.keys(defaultSettings)
+                    .filter(key => ![
+                        "backgroundImage",
+                        "heroImage",
+                        "guideImage"
+                    ].includes(key))
+                    .forEach(key => {
+
+                        patch[key] =
+                            $(key).value.trim();
+
+                    });
+
+                if (!$("email").checkValidity() || !patch.email) {
+
+                    throw new Error(
+                        "יש להזין כתובת מייל תקינה."
+                    );
+
+                }
+
+                await saveSettingsPatch(patch);
+
+            },
+            "כיתובי האתר נשמרו בהצלחה."
+        );
+
+    }
+);
+
+/* תצוגה מקדימה של תמונות האתר */
+
+function updateImagePreviews() {
+
+    const pairs = [
+
+        ["backgroundImage","backgroundPreview"],
+
+        ["heroImage","heroPreview"],
+
+        ["guideImage","guidePreview"]
+
+    ];
+
+    pairs.forEach(([field,preview]) => {
+
+        const source = safeImage(
+            $(field).value
+        );
+
+        $(preview).hidden = !source;
+
+        if (source) {
+
+            $(preview).src = source;
+
+        } else {
+
+            $(preview).removeAttribute("src");
+
+        }
+
+    });
+
+}
+
+[
+    "backgroundImage",
+    "heroImage",
+    "guideImage"
+].forEach(id => {
+
+    $(id).addEventListener(
+        "input",
+        updateImagePreviews
+    );
+
+});
+
+/* שמירת תמונות האתר */
+
+$("saveImages").addEventListener(
+    "click",
+    event => {
+
+        runTask(
+            event.currentTarget,
+            async () => {
+
+                const patch = {};
+
+                [
+                    "backgroundImage",
+                    "heroImage",
+                    "guideImage"
+                ].forEach(key => {
+
+                    const value =
+                        $(key).value.trim();
+
+                    if (!safeImage(value)) {
+
+                        throw new Error(
+                            "יש להזין כתובת תמונה תקינה."
+                        );
+
+                    }
+
+                    patch[key] = value;
+
+                });
+
+                await saveSettingsPatch(patch);
+
+            },
+            "תמונות האתר נשמרו בהצלחה."
+        );
+
+    }
+);
+
+/* קריאת פלטת הצבעים */
+
+function readPalette() {
+
+    const palette = {};
+
+    Object.keys(paletteDefaults)
+        .forEach(key => {
+
+            const value =
+                $("color-" + key).value;
+
+            palette[key] =
+                validColor(value)
+                    ? value
+                    : paletteDefaults[key];
+
+        });
+
+    return palette;
+
+}
+
+/* תצוגה מקדימה של הצבעים */
+
+function updatePalettePreview() {
+
+    const colors = readPalette();
+
+    $("palettePreview").style.background =
+        `linear-gradient(
+            135deg,
+            ${colors.pink},
+            ${colors.cream},
+            ${colors.powder}
+        )`;
+
+    $("palettePreview").style.borderColor =
+        colors.gold;
+
+    $("previewBrand").style.color =
+        colors.wine;
+
+    $("previewBrand").textContent =
+        $("storeName").value ||
+        defaultSettings.storeName;
+
+    $("previewHeadline").style.color =
+        colors.wine;
+
+    $("previewHeadline").textContent =
+        $("headline").value ||
+        defaultSettings.headline;
+
+    $("previewCard").style.background =
+        colors.cream;
+
+    $("previewCard").style.borderColor =
+        colors.gold;
+
+    $("previewText").style.color =
+        colors.text;
+
+    $("previewPrice").style.color =
+        colors.wine;
+
+    $("previewPrice").textContent =
+        $("badgePrice").value ||
+        defaultSettings.badgePrice;
+
+    $("previewButton").style.background =
+        `linear-gradient(
+            135deg,
+            ${colors.wine},
+            ${colors["wine-dark"]}
+        )`;
+
+}
+
+Object.keys(paletteDefaults)
+    .forEach(key => {
+
+        $("color-" + key)
+            .addEventListener(
+                "input",
+                updatePalettePreview
+            );
+
+    });
+
+[
+    "storeName",
+    "headline",
+    "badgePrice"
+].forEach(id => {
+
+    $(id).addEventListener(
+        "input",
+        updatePalettePreview
+    );
+
+});
+
+/* שמירת צבעים */
+
+$("savePalette").addEventListener(
+    "click",
+    event => {
+
+        runTask(
+            event.currentTarget,
+            async () => {
+
+                await saveSettingsPatch({
+
+                    palette: readPalette()
+
+                });
+
+            },
+            "צבעי האתר נשמרו בהצלחה."
+        );
+
+    }
+);
+
+/* החזרת הצבעים המקוריים */
+
+$("resetPalette").addEventListener(
+    "click",
+    () => {
+
+        Object.entries(paletteDefaults)
+            .forEach(([key,value]) => {
+
+                $("color-" + key).value =
+                    value;
+
+            });
+
+        updatePalettePreview();
+
+        showStatus(
+            "הצבעים המקוריים שוחזרו בתצוגה המקדימה. לחצי על שמירת צבעי האתר כדי להחיל אותם."
+        );
+
+    }
+);
+
+/* יצירת רכיבי ממשק */
+
+function createElement(tag,text,className) {
+
+    const element =
+        document.createElement(tag);
+
+    if (text !== undefined) {
+
+        element.textContent = text;
+
+    }
+
+    if (className) {
+
+        element.className = className;
+
+    }
+
+    return element;
+
+}
+
+/* מילוי רשימת קטגוריות */
+
+function fillCategories(select,selected) {
+
+    const previous =
+        selected || select.value || "additional";
+
+    select.replaceChildren();
+
+    const sortedTabs = [...tabs].sort(
+        (a,b) => a.sort - b.sort
+    );
+
+    sortedTabs.forEach(tab => {
+
+        const option =
+            document.createElement("option");
+
+        option.value = tab.id;
+
+        option.textContent =
+            tab.name +
+            (tab.active === false
+                ? " (מוסתרת)"
+                : "");
+
+        select.appendChild(option);
+
+    });
+
+    if (!sortedTabs.some(
+        tab => tab.id === previous
+    )) {
+
+        const option =
+            document.createElement("option");
+
+        option.value = previous;
+
+        option.textContent =
+            "קטגוריה קיימת – " + previous;
+
+        select.appendChild(option);
+
+    }
+
+    select.value = previous;
+
+}
+
+/* עדכון רשימות הקטגוריות */
+
+function refreshCategorySelects() {
+
+    fillCategories(
+        $("newProductCategory")
+    );
+
+    document.querySelectorAll(
+        '#productsList select[data-field="category"]'
+    ).forEach(select => {
+
+        fillCategories(select);
+
+    });
+
+}
+
+/* הצגת הלשוניות */
+
+function renderTabs() {
+
+    const container = $("tabsList");
+
+    container.replaceChildren();
+
+    tabs.sort(
+        (a,b) => a.sort - b.sort
+    );
+
+    tabs.forEach(tab => {
+
+        const row =
+            createElement("div");
+
+        row.style.cssText =
+            "border:1px solid #ead3a8;" +
+            "border-radius:14px;" +
+            "padding:15px;" +
+            "margin:12px 0;" +
+            "background:white";
+
+        const fields =
+            createElement("div",undefined,"fields");
+
+        const nameBox =
+            createElement("div");
+
+        nameBox.appendChild(
+            createElement("label","שם הלשונית")
+        );
+
+        const name =
+            document.createElement("input");
+
+        name.type = "text";
+
+        name.value = tab.name;
+
+        name.addEventListener(
+            "input",
+            () => {
+
+                tab.name = name.value;
+
+                refreshCategorySelects();
+
+            }
+        );
+
+        nameBox.appendChild(name);
+
+        const sortBox =
+            createElement("div");
+
+        sortBox.appendChild(
+            createElement("label","סדר הצגה")
+        );
+
+        const sort =
+            document.createElement("input");
+
+        sort.type = "number";
+
+        sort.min = "0";
+
+        sort.step = "1";
+
+        sort.value = tab.sort;
+
+        sort.addEventListener(
+            "input",
+            () => {
+
+                tab.sort =
+                    Number(sort.value) || 0;
+
+            }
+        );
+
+        sortBox.appendChild(sort);
+
+        fields.append(nameBox,sortBox);
+
+        row.appendChild(fields);
+
+        const activeLabel =
+            createElement("label");
+
+        activeLabel.style.cssText =
+            "display:flex;align-items:center;gap:8px";
+
+        const active =
+            document.createElement("input");
+
+        active.type = "checkbox";
+
+        active.checked =
+            tab.active !== false;
+
+        active.addEventListener(
+            "change",
+            () => {
+
+                tab.active = active.checked;
+
+                refreshCategorySelects();
+
+            }
+        );
+
+        activeLabel.append(
+            active,
+            document.createTextNode(
+                "לשונית פעילה"
+            )
+        );
+
+        row.appendChild(activeLabel);
+
+        /* קטגוריות הבסיס אינן ניתנות למחיקה */
+
+        if (!["main","additional"].includes(tab.id)) {
+
+            const remove = createElement(
+                "button",
+                "מחיקת לשונית",
+                "danger"
+            );
+
+            remove.type = "button";
+
+            remove.addEventListener(
+                "click",
+                async () => {
+
+                    await runTask(
+                        remove,
+                        async () => {
+
+                            const snapshot =
+                                await getDocs(productsRef);
+
+                            const assigned =
+                                snapshot.docs.some(
+                                    item =>
+                                        categoryOf(item.data()) === tab.id
+                                );
+
+                            if (assigned) {
+
+                                throw new Error(
+                                    "יש להעביר את המוצרים לקטגוריה אחרת לפני מחיקת הלשונית."
+                                );
+
+                            }
+
+                            if (!confirm(
+                                "למחוק את הלשונית " +
+                                tab.name + "?"
+                            )) {
+
+                                throw new Error(
+                                    "המחיקה בוטלה."
+                                );
+
+                            }
+
+                            tabs = tabs.filter(
+                                item => item.id !== tab.id
+                            );
+
+                            renderTabs();
+
+                        },
+                        "הלשונית הוסרה מהרשימה. לחצי על שמירת הגדרות הלשוניות."
+                    );
+
+                }
+            );
+
+            row.appendChild(remove);
+
+        } else {
+
+            row.appendChild(
+                createElement(
+                    "p",
+                    "קטגוריית בסיס – ניתן לשנות את שמה או להסתיר אותה."
+                )
+            );
+
+        }
+
+        container.appendChild(row);
+
+    });
+
+    refreshCategorySelects();
+
+}
+
+/* הוספת לשונית */
+
+$("addTab").addEventListener(
+    "click",
+    () => {
+
+        try {
+
+            requireSettings();
+
+            const name =
+                $("newTabName").value.trim();
+
+            if (!name) {
+
+                throw new Error(
+                    "יש להזין שם ללשונית."
+                );
+
+            }
+
+            tabs.push({
+
+                id: "tab-" + crypto.randomUUID(),
+
+                name: name,
+
+                active:
+                    $("newTabActive").checked,
+
+                sort:
+                    Number($("newTabSort").value) || 0
+
+            });
+
+            $("newTabName").value = "";
+
+            $("newTabSort").value =
+                Math.max(
+                    0,
+                    ...tabs.map(tab => tab.sort)
+                ) + 1;
+
+            renderTabs();
+
+            showStatus(
+                "הלשונית נוספה. לחצי על שמירת הגדרות הלשוניות."
+            );
+
+        } catch (error) {
+
+            showStatus(error.message,true);
+
+        }
+
+    }
+);
+
+/* שמירת לשוניות */
+
+$("saveTabs").addEventListener(
+    "click",
+    event => {
+
+        runTask(
+            event.currentTarget,
+            async () => {
+
+                if (tabs.some(
+                    tab => !tab.name.trim()
+                )) {
+
+                    throw new Error(
+                        "יש להזין שם לכל לשונית."
+                    );
+
+                }
+
+                const savedTabs =
+                    tabs.map(tab => ({
+
+                        id: tab.id,
+
+                        name: tab.name.trim(),
+
+                        active: tab.active !== false,
+
+                        sort: Number(tab.sort) || 0
+
+                    }));
+
+                await saveSettingsPatch({
+
+                    tabsEnabled:
+                        $("tabsEnabled").checked,
+
+                    tabs: savedTabs
+
+                });
+
+                tabs = savedTabs;
+
+                renderTabs();
+
+            },
+            "הגדרות הלשוניות נשמרו בהצלחה."
+        );
+
+    }
+);
+
+/* דחיסת תמונה מהמחשב */
+
+async function compressImage(file) {
+
+    if (!file) {
+
+        throw new Error(
+            "לא נבחרה תמונה."
+        );
+
+    }
+
+    if (![
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    ].includes(file.type)) {
+
+        throw new Error(
+            "ניתן להעלות תמונות JPG, PNG או WEBP בלבד."
+        );
+
+    }
+
+    if (file.size > 20 * 1024 * 1024) {
+
+        throw new Error(
+            "יש לבחור תמונה בגודל של עד 20MB."
+        );
+
+    }
+
+    const objectUrl =
+        URL.createObjectURL(file);
+
+    try {
+
+        const image = new Image();
+
+        await new Promise(
+            (resolve,reject) => {
+
+                image.onload = resolve;
+
+                image.onerror = () =>
+                    reject(
+                        new Error(
+                            "לא ניתן לקרוא את התמונה."
+                        )
+                    );
+
+                image.src = objectUrl;
+
+            }
+        );
+
+        const maxSize = 850;
+
+        const scale = Math.min(
+
+            1,
+
+            maxSize / image.naturalWidth,
+
+            maxSize / image.naturalHeight
+
+        );
+
+        const canvas =
+            document.createElement("canvas");
+
+        canvas.width = Math.max(
+            1,
+            Math.round(
+                image.naturalWidth * scale
+            )
+        );
+
+        canvas.height = Math.max(
+            1,
+            Math.round(
+                image.naturalHeight * scale
+            )
+        );
+
+        const context =
+            canvas.getContext("2d");
+
+        context.fillStyle = "#ffffff";
+
+        context.fillRect(
+            0,0,
+            canvas.width,
+            canvas.height
+        );
+
+        context.drawImage(
+            image,
+            0,0,
+            canvas.width,
+            canvas.height
+        );
+
+        let quality = 0.85;
+
+        let result =
+            canvas.toDataURL(
+                "image/jpeg",
+                quality
+            );
+
+        while (
+            result.length > 650000 &&
+            quality > 0.3
+        ) {
+
+            quality -= 0.1;
+
+            result =
+                canvas.toDataURL(
+                    "image/jpeg",
+                    quality
+                );
+
+        }
+
+        if (result.length > 650000) {
+
+            throw new Error(
+                "התמונה גדולה מדי לאחר הדחיסה. יש לבחור תמונה קטנה יותר."
+            );
+
+        }
+
+        return result;
+
+    } finally {
+
+        URL.revokeObjectURL(objectUrl);
+
+    }
+
+}
+
+/* חיבור שדה העלאת תמונה */
+
+function attachImagePicker(
+    fileInput,
+    imageInput,
+    preview,
+    status,
+    saveButton
+) {
+
+    function updatePreview() {
+
+        const source =
+            safeImage(imageInput.value);
+
+        preview.hidden = !source;
+
+        if (source) {
+
+            preview.src = source;
+
+        } else {
+
+            preview.removeAttribute("src");
+
+        }
+
+        status.textContent =
+            source
+                ? "תמונה מוכנה לשמירה"
+                : "טרם נבחרה תמונה";
+
+    }
+
+    imageInput.addEventListener(
+        "input",
+        updatePreview
+    );
+
+    fileInput.addEventListener(
+        "change",
+        async () => {
+
+            const file =
+                fileInput.files[0];
+
+            if (!file) return;
+
+            saveButton.disabled = true;
+
+            status.textContent =
+                "מכין ודוחס את התמונה...";
+
+            try {
+
+                requireAdmin();
+
+                const result =
+                    await compressImage(file);
+
+                imageInput.value = result;
+
+                updatePreview();
+
+                status.textContent =
+                    "התמונה מוכנה. לחצי על שמירה.";
+
+            } catch (error) {
+
+                status.textContent =
+                    error.message;
+
+            } finally {
+
+                fileInput.value = "";
+
+                saveButton.disabled = false;
+
+            }
+
+        }
+    );
+
+    updatePreview();
+
+}
+
+/* העלאת תמונה למוצר חדש */
+
+attachImagePicker(
+
+    $("newProductFile"),
+
+    $("newProductImage"),
+
+    $("newProductPreview"),
+
+    $("newProductImageMessage"),
+
+    $("saveNewProduct")
+
+);
+
+$("clearNewProductImage").addEventListener(
+    "click",
+    () => {
+
+        $("newProductImage").value = "";
+
+        $("newProductFile").value = "";
+
+        $("newProductPreview").hidden = true;
+
+        $("newProductPreview")
+            .removeAttribute("src");
+
+        $("newProductImageMessage")
+            .textContent =
+                "טרם נבחרה תמונה";
+
+    }
+);
+
+/* בדיקת פרטי מוצר */
+
+/* המחיר המקורי אינו חובה */
+
+function productData(fields) {
+
+    const name =
+        fields.name.value.trim();
+
+    const shade =
+        fields.shade.value.trim();
+
+    const price =
+        Number(fields.price.value);
+
+    const oldPriceText =
+        fields.oldPrice.value.trim();
+
+    const oldPrice =
+        oldPriceText === ""
+            ? 0
+            : Number(oldPriceText);
+
+    if (!name) {
+
+        throw new Error(
+            "יש להזין שם מוצר."
+        );
+
+    }
+
+    if (
+        fields.price.value.trim() === "" ||
+        !Number.isFinite(price) ||
+        price < 0
+    ) {
+
+        throw new Error(
+            "יש להזין מחיר מכירה תקין."
+        );
+
+    }
+
+    if (
+        !Number.isFinite(oldPrice) ||
+        oldPrice < 0
+    ) {
+
+        throw new Error(
+            "המחיר המקורי אינו תקין."
+        );
+
+    }
+
+    if (
+        oldPrice > 0 &&
+        oldPrice < price
+    ) {
+
+        throw new Error(
+            "המחיר המקורי צריך להיות גבוה ממחיר המכירה, או להישאר ריק."
+        );
+
+    }
+
+    const image =
+        safeImage(fields.image.value);
+
+    if (!image) {
+
+        throw new Error(
+            "יש לבחור תמונה או להזין כתובת תמונה תקינה."
+        );
+
+    }
+
+    const category =
+        fields.category.value;
+
+    if (!tabs.some(
+        tab => tab.id === category
+    )) {
+
+        throw new Error(
+            "יש לבחור קטגוריה קיימת."
+        );
+
+    }
+
+    const sort =
+        Number(fields.sort.value || 0);
+
+    if (
+        !Number.isInteger(sort) ||
+        sort < 0
+    ) {
+
+        throw new Error(
+            "סדר ההופעה צריך להיות מספר שלם שאינו שלילי."
+        );
+
+    }
+
+    return {
+
+        name: name,
+
+        shade: shade,
+
+        price: price,
+
+        oldPrice:
+            oldPrice > price
+                ? oldPrice
+                : 0,
+
+        image: image,
+
+        category: category,
+
+        sort: sort,
+
+        description:
+            fields.description.value.trim(),
+
+        active:
+            fields.active.checked
+
+    };
+
+}
+
+/* הוספת מוצר חדש */
+
+$("addProductForm").addEventListener(
+    "submit",
+    event => {
+
+        event.preventDefault();
+
+        runTask(
+            $("saveNewProduct"),
+            async () => {
+
+                requireSettings();
+
+                const data = productData({
+
+                    name:
+                        $("newProductName"),
+
+                    shade:
+                        $("newProductShade"),
+
+                    oldPrice:
+                        $("newProductOldPrice"),
+
+                    price:
+                        $("newProductPrice"),
+
+                    image:
+                        $("newProductImage"),
+
+                    category:
+                        $("newProductCategory"),
+
+                    sort:
+                        $("newProductSort"),
+
+                    description:
+                        $("newProductDescription"),
+
+                    active:
+                        $("newProductActive")
+
+                });
+
+                await addDoc(
+                    productsRef,
+                    data
+                );
+
+                $("addProductForm").reset();
+
+                $("newProductImage").value = "";
+
+                $("newProductPreview").hidden = true;
+
+                $("newProductPreview")
+                    .removeAttribute("src");
+
+                $("newProductImageMessage")
+                    .textContent =
+                        "טרם נבחרה תמונה";
+
+                fillCategories(
+                    $("newProductCategory"),
+                    "additional"
+                );
+
+                await loadProducts();
+
+                $("newProductSort").value =
+                    Math.max(
+                        0,
+                        ...currentProducts.map(
+                            product =>
+                                Number(product.sort) || 0
+                        )
+                    ) + 1;
+
+            },
+            "המוצר החדש נוסף לאתר בהצלחה."
+        );
+
+    }
+);
+
+/* יצירת כרטיס עריכת מוצר */
+
+function createProductEditor(product) {
+
+    const template =
+        $("productTemplate");
+
+    const card =
+        template.content
+            .firstElementChild
+            .cloneNode(true);
+
+    const field = name =>
+        card.querySelector(
+            `[data-field="${name}"]`
+        );
+
+    const saveButton =
+        card.querySelector(
+            '[data-action="save"]'
+        );
+
+    const deleteButton =
+        card.querySelector(
+            '[data-action="delete"]'
+        );
+
+    field("name").value =
+        product.name || "";
+
+    field("shade").value =
+        product.shade || "";
+
+    field("oldPrice").value =
+        Number(product.oldPrice) > Number(product.price)
+            ? product.oldPrice
+            : "";
+
+    field("price").value =
+        product.price ?? "";
+
+    field("image").value =
+        product.image || "";
+
+    field("sort").value =
+        product.sort ?? 0;
+
+    field("description").value =
+        product.description || "";
+
+    field("active").checked =
+        product.active !== false;
+
+    fillCategories(
+        field("category"),
+        categoryOf(product)
+    );
+
+    attachImagePicker(
+
+        field("file"),
+
+        field("image"),
+
+        field("preview"),
+
+        field("imageStatus"),
+
+        saveButton
+
+    );
+
+    /* שמירת שינויים במוצר */
+
+    saveButton.addEventListener(
+        "click",
+        () => {
+
+            runTask(
+                saveButton,
+                async () => {
+
+                    requireSettings();
+
+                    const data =
+                        productData({
+
+                            name:
+                                field("name"),
+
+                            shade:
+                                field("shade"),
+
+                            oldPrice:
+                                field("oldPrice"),
+
+                            price:
+                                field("price"),
+
+                            image:
+                                field("image"),
+
+                            category:
+                                field("category"),
+
+                            sort:
+                                field("sort"),
+
+                            description:
+                                field("description"),
+
+                            active:
+                                field("active")
+
+                        });
+
+                    await setDoc(
+
+                        doc(
+                            db,
+                            "products",
+                            product.id
+                        ),
+
+                        data,
+
+                        {merge:true}
+
+                    );
+
+                    Object.assign(
+                        product,
+                        data
+                    );
+
+                    field("oldPrice").value =
+                        data.oldPrice > 0
+                            ? data.oldPrice
+                            : "";
+
+                    field("status").textContent =
+                        "השינויים נשמרו בהצלחה.";
+
+                    field("status").style.color =
+                        "#28633b";
+
+                },
+                "פרטי המוצר נשמרו בהצלחה."
+            );
+
+        }
+    );
+
+    /* מחיקת מוצר */
+
+    deleteButton.addEventListener(
+        "click",
+        () => {
+
+            if (!confirm(
+
+                "האם למחוק לצמיתות את המוצר " +
+
+                product.name +
+
+                " " +
+
+                (product.shade || "") +
+
+                "?"
+
+            )) {
+
+                return;
+
+            }
+
+            runTask(
+                deleteButton,
+                async () => {
+
+                    requireAdmin();
+
+                    await deleteDoc(
+
+                        doc(
+                            db,
+                            "products",
+                            product.id
+                        )
+
+                    );
+
+                    currentProducts =
+                        currentProducts.filter(
+                            item =>
+                                item.id !== product.id
+                        );
+
+                    card.remove();
+
+                    if (currentProducts.length === 0) {
+
+                        $("productsList").textContent =
+                            "אין מוצרים ברשימה.";
+
+                    }
+
+                },
+                "המוצר נמחק בהצלחה."
+            );
+
+        }
+    );
+
+    return card;
+
+}
+
+/* טעינת רשימת המוצרים */
+
+async function loadProducts() {
+
+    requireAdmin();
+
+    const snapshot =
+        await getDocs(productsRef);
+
+    currentProducts =
+        snapshot.docs.map(item => ({
+
+            ...item.data(),
+
+            id: item.id
+
+        }));
+
+    currentProducts.sort(
+        (a,b) =>
+            Number(a.sort || 0) -
+            Number(b.sort || 0)
+    );
+
+    const container =
+        $("productsList");
+
+    container.replaceChildren();
+
+    if (currentProducts.length === 0) {
+
+        container.textContent =
+            "אין מוצרים ברשימה.";
+
+        return;
+
+    }
+
+    currentProducts.forEach(product => {
+
+        container.appendChild(
+            createProductEditor(product)
+        );
+
+    });
+
+}
+
+/* רענון רשימת המוצרים */
+
+$("refreshProducts").addEventListener(
+    "click",
+    event => {
+
+        runTask(
+            event.currentTarget,
+            loadProducts,
+            "רשימת המוצרים עודכנה."
+        );
+
+    }
+);
+
+/* ייבוא הגוונים המקוריים */
+
+/* מוצרים קיימים אינם מוחלפים */
+
+$("seedProducts").addEventListener(
+    "click",
+    event => {
+
+        if (!confirm(
+            "להוסיף את הגוונים המקוריים החסרים?"
+        )) {
+
+            return;
+
+        }
+
+        runTask(
+            event.currentTarget,
+            async () => {
+
+                requireSettings();
+
+                const snapshot =
+                    await getDocs(productsRef);
+
+                const existingShades =
+                    new Set(
+
+                        snapshot.docs.map(
+                            item =>
+                                String(
+                                    item.data().shade || ""
+                                )
+                        )
+
+                    );
+
+                for (
+                    let i = 0;
+                    i < originalShades.length;
+                    i++
+                ) {
+
+                    const shade =
+                        originalShades[i];
+
+                    if (existingShades.has(shade)) {
+
+                        continue;
+
+                    }
+
+                    await addDoc(
+                        productsRef,
+                        {
+
+                            name: "מייקאפ REVLON",
+
+                            shade: shade,
+
+                            oldPrice: 45,
+
+                            price: 39,
+
+                            image: new URL(
+                                shade + ".jpg",
+                                window.location.href
+                            ).href,
+
+                            category: "main",
+
+                            sort: i + 1,
+
+                            description: "",
+
+                            active: true
+
+                        }
+                    );
+
+                }
+
+                await loadProducts();
+
+            },
+            "הגוונים המקוריים החסרים נוספו בהצלחה."
+        );
+
+    }
+);
+
+/* הפעלת מערכת הניהול */
+
+startAuthObserver();
+
+</script>
+
+</body>
+</html>
