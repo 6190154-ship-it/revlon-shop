@@ -3439,7 +3439,225 @@ $("seedProducts").addEventListener(
 
 /* הפעלת מערכת הניהול */
 
-startAuthObserver();
+
+/* העלאת תמונות עיצוב ישירות מהמחשב */
+
+async function compressDesignImage(file) {
+
+    if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
+        throw new Error("יש לבחור תמונה מסוג PNG, JPG או WEBP.");
+    }
+
+    if (file.size > 20 * 1024 * 1024) {
+        throw new Error("יש לבחור תמונה בגודל של עד 20MB.");
+    }
+
+    const url = URL.createObjectURL(file);
+
+    try {
+
+        const img = new Image();
+
+        await new Promise((resolve, reject) => {
+            img.onload = resolve;
+            img.onerror = reject;
+            img.src = url;
+        });
+
+        const canvas = document.createElement("canvas");
+
+        let scale = Math.min(
+            1,
+            1200 / img.naturalWidth,
+            1200 / img.naturalHeight
+        );
+
+        let result = "";
+
+        for (let attempt = 0; attempt < 15; attempt++) {
+
+            canvas.width = Math.max(
+                1,
+                Math.round(img.naturalWidth * scale)
+            );
+
+            canvas.height = Math.max(
+                1,
+                Math.round(img.naturalHeight * scale)
+            );
+
+            const ctx = canvas.getContext("2d");
+
+            ctx.clearRect(
+                0, 0, canvas.width, canvas.height
+            );
+
+            ctx.drawImage(
+                img, 0, 0, canvas.width, canvas.height
+            );
+
+            result = canvas.toDataURL("image/webp", 0.88);
+
+            if (result.length <= 240000) {
+                return result;
+            }
+
+            scale *= 0.8;
+
+        }
+
+        throw new Error("התמונה גדולה מדי. נסי תמונה קטנה יותר.");
+
+    } finally {
+
+        URL.revokeObjectURL(url);
+
+    }
+
+}
+
+/* הוספת כפתורי בחירת תמונה */
+
+const designImages = [
+
+    {
+        field: "backgroundImage",
+        original: "makeup-top-new.png"
+    },
+
+    {
+        field: "heroImage",
+        original: "hero-bottle-wrap.png"
+    },
+
+    {
+        field: "guideImage",
+        original: "order-guide-long.png"
+    }
+
+];
+
+let designUploadsPending = 0;
+
+designImages.forEach(item => {
+
+    const input = $(item.field);
+
+    const controls = document.createElement("div");
+
+    controls.style.cssText =
+        "display:flex;flex-wrap:wrap;gap:10px;" +
+        "margin:12px 0;align-items:center;";
+
+    const fileInput = document.createElement("input");
+
+    fileInput.type = "file";
+
+    fileInput.accept = "image/png,image/jpeg,image/webp";
+
+    fileInput.hidden = true;
+
+    const uploadButton = document.createElement("button");
+
+    uploadButton.type = "button";
+
+    uploadButton.textContent = "בחירת תמונה מהמחשב";
+
+    const restoreButton = document.createElement("button");
+
+    restoreButton.type = "button";
+
+    restoreButton.className = "secondary";
+
+    restoreButton.textContent = "החזרת התמונה המקורית";
+
+    const message = document.createElement("p");
+
+    message.style.cssText =
+        "font-size:13px;color:#861c3d;width:100%;";
+
+    uploadButton.addEventListener("click", () => {
+
+        fileInput.click();
+
+    });
+
+    fileInput.addEventListener("change", async () => {
+
+        const file = fileInput.files[0];
+
+        if (!file) return;
+
+        designUploadsPending++;
+
+        $("saveImages").disabled = true;
+
+        uploadButton.disabled = true;
+
+        restoreButton.disabled = true;
+
+        input.disabled = true;
+
+        message.textContent = "מכין את התמונה...";
+
+        try {
+
+            requireAdmin();
+
+            input.value = await compressDesignImage(file);
+
+            updateImagePreviews();
+
+            message.textContent =
+                "התמונה מוכנה. יש ללחוץ על שמירת תמונות האתר.";
+
+        } catch (error) {
+
+            message.textContent =
+                "שגיאה: " + (error.message || "לא ניתן לקרוא את התמונה.");
+
+        } finally {
+
+            designUploadsPending--;
+
+            $("saveImages").disabled =
+                designUploadsPending > 0;
+
+            uploadButton.disabled = false;
+
+            restoreButton.disabled = false;
+
+            input.disabled = false;
+
+            fileInput.value = "";
+
+        }
+
+    });
+
+    restoreButton.addEventListener("click", () => {
+
+        input.value = item.original;
+
+        updateImagePreviews();
+
+        message.textContent =
+            "התמונה המקורית שוחזרה בתצוגה המקדימה.";
+
+    });
+
+    controls.append(
+        uploadButton,
+        restoreButton,
+        fileInput,
+        message
+    );
+
+    input.insertAdjacentElement("afterend", controls);
+
+});
+
+    startAuthObserver();
 
 </script>
 
